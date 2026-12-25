@@ -1,0 +1,17 @@
+{
+  "offer_id": "06_home_loan_baseline",
+  "facility_type": "term_loan",
+  "disbursement_mode": "single",
+  "repayment_frequency": "monthly",
+  "renewal_status": "not_renewed",
+  "lender_name": "Demo Bank Home Loan",
+  "lender_category": "commercial_bank",
+  "product_type": "home_loan",
+  "borrower_type": "individual",
+  "loan_purpose": "non_business",
+  "principal_rs": "4000000.00",
+  "tenure_months": 240,
+  "sanction_date": "2026-01-10",
+  "first_emi_date": "2026-02-10",
+  "rate": {"headline_pct": "8.60", "basis": "reducing", "rate_type": "fixed"}
+}
