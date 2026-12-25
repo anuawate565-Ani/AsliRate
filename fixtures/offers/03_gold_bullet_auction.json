@@ -1,0 +1,22 @@
+{
+  "offer_id": "03_gold_bullet_auction",
+  "facility_type": "term_loan",
+  "disbursement_mode": "single",
+  "repayment_frequency": "monthly",
+  "renewal_status": "not_renewed",
+  "lender_name": "Demo Gold Finance",
+  "lender_category": "nbfc_base",
+  "product_type": "gold_loan",
+  "borrower_type": "individual",
+  "loan_purpose": "non_business",
+  "principal_rs": "200000.00",
+  "tenure_months": 12,
+  "sanction_date": "2026-01-10",
+  "first_emi_date": "2026-02-10",
+  "rate": {"headline_pct": "18.00", "basis": "bullet", "rate_type": "fixed"},
+  "charges": [
+    {"kind": "processing_fee", "timing": "upfront_deducted", "amount_pct": "0.50",
+     "tax": {"status": "rate_stated", "rate_pct": "18.00"}}
+  ],
+  "auction_on_default": true
+}
