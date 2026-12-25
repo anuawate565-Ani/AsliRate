@@ -144,6 +144,91 @@ def load_fixture_offer(stem: str, *, stress: Stress | None = None) -> Offer:
     return Offer.model_validate(raw)
 
 
+def load_fixture_offer_with_overrides(stem: str, *, stress: Stress | None = None) -> Offer:
+    """Load fixture Offer and apply meta.json printed_overrides (used by run_fixture and API compare)."""
+    meta_doc = _load_meta()
+    if stem not in meta_doc["fixtures"]:
+        raise UnknownFixture("Unknown fixture identifier.")
+    fmeta = meta_doc["fixtures"][stem]
+    effective_stress = stress
+    if effective_stress is None and fmeta.get("scenario"):
+        effective_stress = Stress.model_validate(fmeta["scenario"])
+    offer = load_fixture_offer(stem, stress=effective_stress)
+    overrides = fmeta.get("printed_overrides") or {}
+    if overrides:
+        data = offer.model_dump(mode="python")
+        data["stated"] = {**(data.get("stated") or {}), **overrides}
+        offer = Offer.model_validate(data)
+    return offer
+
+
+def get_fixture_meta(stem: str) -> dict[str, Any]:
+    """Return meta.json entry for a synthetic fixture stem."""
+    meta_doc = _load_meta()
+    if stem not in meta_doc["fixtures"]:
+        raise UnknownFixture("Unknown fixture identifier.")
+    return dict(meta_doc["fixtures"][stem])
+
+
+def get_fixture_text(stem: str) -> str:
+    """Read the bundled synthetic document text for a fixture stem."""
+    meta_doc = _load_meta()
+    if stem not in meta_doc["fixtures"]:
+        raise UnknownFixture("Unknown fixture identifier.")
+    doc_path = OFFERS_DIR.parent / "documents" / f"{stem}.txt"
+    if not doc_path.exists():
+        raise UnknownFixture("Fixture document file not found.")
+    return doc_path.read_text(encoding="utf-8")
+
+
+def get_transient_evidence_rows(
+    offer: Offer,
+    *,
+    source_text: str | None = None,
+    normalized_pages: tuple[str, ...] | None = None,
+    manual_mode: bool = False,
+) -> list[dict[str, Any]]:
+    """Build transient in-memory evidence display rows for the UI (§14.2 item 8).
+
+    Never persists source text or evidence quotes to SQLite or logs.
+    """
+    from asli_rate.extract.ingest import ingest_text as _ingest_text
+
+    ev_map = {}
+    if not manual_mode and source_text is not None:
+        doc = _ingest_text(source_text, source_kind=SourceKind.PASTE)
+        hit = lookup_cache(doc.text_sha256)
+        if hit is not None:
+            pr = parse_envelope_dict(hit.envelope)
+            if pr.envelope is not None:
+                ev_map = pr.envelope.evidence
+
+    rmeta = reconcile_offer(
+        offer,
+        source_text=source_text if (not manual_mode and source_text is not None and ev_map) else None,
+        normalized_pages=normalized_pages,
+        evidence=ev_map if ev_map else None,
+        manual_mode=manual_mode,
+    )
+    rows: list[dict[str, Any]] = []
+    for path, val, _kind, is_blocking in _collect_engine_leaves(offer):
+        ev = ev_map.get(path)
+        status = rmeta.field_evidence_status.get(path, EvidenceStatus.MISSING)
+        source_label = "entered by you" if manual_mode else ("printed" if ev is not None else "derived / fixture")
+        rows.append(
+            {
+                "path": path,
+                "value": str(val),
+                "source_label": source_label,
+                "status": status.value,
+                "quote": ev.quote if ev is not None else None,
+                "page": ev.page if ev is not None else None,
+                "required": is_blocking,
+            }
+        )
+    return rows
+
+
 def validate_scenario(offer: Offer) -> None:
     try:
         engine_validate_scenario(offer)

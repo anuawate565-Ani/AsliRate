@@ -338,6 +338,31 @@ def recent(
     return [dict(r) for r in rows]
 
 
+def get_unexpired_row(
+    row_id: int,
+    now: datetime | None = None,
+    path: str | None = None,
+) -> dict[str, Any] | None:
+    """Return one unexpired sanitized audit row (including result_json) for O2 export."""
+    init_db(path)
+    cutoff = _now_iso(now)
+    with _connect(path) as conn:
+        row = conn.execute(
+            """
+            SELECT id, created_at, retain_until, request_id, offer_id, is_synthetic,
+                   text_sha256, source_kind, extraction_mode, engine_version, apr_convention,
+                   status, reason_code, verdict, asli_rate_apr_estimate_pct, all_in_cost_rs,
+                   changed_paths_json, result_json
+            FROM audit_log
+            WHERE id = ?
+              AND retain_until > ?
+            LIMIT 1
+            """,
+            (row_id, cutoff),
+        ).fetchone()
+    return dict(row) if row is not None else None
+
+
 def delete_row(row_id: int, path: str | None = None) -> bool:
     init_db(path)
     with _connect(path) as conn:

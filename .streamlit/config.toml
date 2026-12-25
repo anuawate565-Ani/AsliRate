@@ -1,0 +1,102 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+enableCORS = false
+enableXsrfProtection = true
+
+[theme]
+base = "light"
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1.25rem"
+paddingBottom = "2.5rem"
+font = "sans serif"
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 700
+linkUnderline = false
+
+[theme.light]
+primaryColor = "#6D28D9"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+borderColor = "#CBD5E1"
+linkColor = "#5B21B6"
+codeBackgroundColor = "#F1F5F9"
+codeTextColor = "#0F172A"
+dataframeBorderColor = "#CBD5E1"
+dataframeHeaderBackgroundColor = "#0F172A"
+dataframeHeaderTextColor = "#FFFFFF"
+greenColor = "#15803D"
+greenBackgroundColor = "#DCFCE7"
+greenTextColor = "#14532D"
+orangeColor = "#B45309"
+orangeBackgroundColor = "#FEF3C7"
+orangeTextColor = "#78350F"
+redColor = "#B91C1C"
+redBackgroundColor = "#FEE2E2"
+redTextColor = "#7F1D1D"
+blueColor = "#1D4ED8"
+blueBackgroundColor = "#DBEAFE"
+blueTextColor = "#1E3A8A"
+violetColor = "#6D28D9"
+violetBackgroundColor = "#EDE9FE"
+violetTextColor = "#4C1D95"
+chartCategoricalColors = ["#6D28D9", "#0F766E", "#D97706", "#DC2626", "#2563EB", "#475569", "#7C3AED"]
+
+[theme.light.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+textColor = "#F8FAFC"
+borderColor = "#334155"
+primaryColor = "#7C3AED"
+linkColor = "#C4B5FD"
+codeBackgroundColor = "#1E293B"
+codeTextColor = "#F8FAFC"
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+
+[theme.dark]
+primaryColor = "#7C3AED"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#131C31"
+textColor = "#F1F5F9"
+borderColor = "#334155"
+linkColor = "#C4B5FD"
+codeBackgroundColor = "#1E293B"
+codeTextColor = "#F1F5F9"
+dataframeBorderColor = "#334155"
+dataframeHeaderBackgroundColor = "#1E293B"
+dataframeHeaderTextColor = "#F8FAFC"
+greenColor = "#22C55E"
+greenBackgroundColor = "#052E16"
+greenTextColor = "#BBF7D0"
+orangeColor = "#F59E0B"
+orangeBackgroundColor = "#451A03"
+orangeTextColor = "#FDE68A"
+redColor = "#EF4444"
+redBackgroundColor = "#450A0A"
+redTextColor = "#FECACA"
+blueColor = "#60A5FA"
+blueBackgroundColor = "#172554"
+blueTextColor = "#BFDBFE"
+violetColor = "#A78BFA"
+violetBackgroundColor = "#2E1065"
+violetTextColor = "#DDD6FE"
+chartCategoricalColors = ["#A78BFA", "#2DD4BF", "#FBBF24", "#F87171", "#60A5FA", "#94A3B8", "#C4B5FD"]
+
+[theme.dark.sidebar]
+backgroundColor = "#060A14"
+secondaryBackgroundColor = "#111A2E"
+textColor = "#F1F5F9"
+borderColor = "#1E293B"
+primaryColor = "#7C3AED"
+linkColor = "#C4B5FD"
+codeBackgroundColor = "#111A2E"
+codeTextColor = "#F1F5F9"
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
