@@ -1,0 +1,21 @@
+{
+  "offer_id": "08_credit_shield_insurance",
+  "facility_type": "term_loan",
+  "disbursement_mode": "single",
+  "repayment_frequency": "monthly",
+  "renewal_status": "not_renewed",
+  "lender_name": "Demo Bank Personal Loan",
+  "lender_category": "commercial_bank",
+  "product_type": "personal_loan",
+  "borrower_type": "individual",
+  "loan_purpose": "non_business",
+  "principal_rs": "300000.00",
+  "tenure_months": 24,
+  "sanction_date": "2026-01-10",
+  "first_emi_date": "2026-02-10",
+  "rate": {"headline_pct": "13.00", "basis": "reducing", "rate_type": "fixed"},
+  "charges": [
+    {"kind": "insurance", "timing": "financed", "amount_pct": "1.20",
+     "tax": {"status": "not_applicable"}, "optional": null, "label_text": "Credit shield"}
+  ]
+}

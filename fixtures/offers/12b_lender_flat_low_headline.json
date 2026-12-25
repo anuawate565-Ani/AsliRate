@@ -1,0 +1,17 @@
+{
+  "offer_id": "12b_lender_flat_low_headline",
+  "facility_type": "term_loan",
+  "disbursement_mode": "single",
+  "repayment_frequency": "monthly",
+  "renewal_status": "not_renewed",
+  "lender_name": "Demo Lender B",
+  "lender_category": "nbfc_base",
+  "product_type": "personal_loan",
+  "borrower_type": "individual",
+  "loan_purpose": "non_business",
+  "principal_rs": "500000.00",
+  "tenure_months": 36,
+  "sanction_date": "2026-01-10",
+  "first_emi_date": "2026-02-10",
+  "rate": {"headline_pct": "10.50", "basis": "flat", "rate_type": "fixed"}
+}
