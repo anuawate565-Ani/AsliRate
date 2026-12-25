@@ -1,0 +1,23 @@
+Synthetic sample — Demonstration document only. Not a real lender offer.
+Lender: Demo Bank Personal Loan
+Lender category: commercial bank.
+Product type: personal loan.
+This facility is a term loan.
+The borrower is an individual.
+The loan purpose is non-business (personal).
+The amount is disbursed in one disbursement.
+Repayments are monthly instalments.
+The facility is not renewed after sanction.
+Sanctioned loan principal: Rs 200000.00
+Loan tenure: 24 months.
+Sanction date: 2026-01-10
+First EMI due date: 2026-02-10
+Advertised interest rate: 14.00% p.a.
+Interest is calculated on a reducing balance.
+The interest rate is fixed.
+Bounce charge per event: Rs 750.00
+Late payment charge: 3.00% per month (percentage-only; no separate fixed late fee applies).
+Printed net disbursal: Rs 200000.00
+Printed EMI: Rs 9602.58
+Total Amount to be Paid: Rs 230461.85
+Total interest printed: Rs 30461.85

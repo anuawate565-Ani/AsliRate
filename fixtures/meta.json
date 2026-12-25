@@ -1,0 +1,23 @@
+{
+  "meta_version": "2.9.1",
+  "label": "Synthetic sample",
+  "fixtures": {
+    "01_bank_pl_reducing_fee":       {"expected_status": "ok",            "expected_verdict": "GREEN", "scenario": null, "printed_overrides": {}, "planted_defects": []},
+    "02_nbfc_flat_insured":          {"expected_status": "ok",            "expected_verdict": "RED",   "scenario": null, "printed_overrides": {"apr_pct": "18.00"}, "planted_defects": [], "observations": ["Printed 18.00% APR is not reproducible from disclosed terms under this estimate; lender KFS computation sheet required (non-verdict, synthetic fixture)"]},
+    "03_gold_bullet_auction":        {"expected_status": "ok",            "expected_verdict": "AMBER", "scenario": null, "printed_overrides": {}, "planted_defects": []},
+    "04_bnpl_zero_cliff":            {"expected_status": "needs_review",  "expected_reason": "UNSUPPORTED_STRUCTURE", "expected_issue_code": "UNSUPPORTED_PROMO_CLIFF", "expected_verdict": null, "scenario": null, "printed_overrides": {}, "planted_defects": ["printed step-up term"]},
+    "05_card_emi_fee":               {"expected_status": "ok",            "expected_verdict": "RED",   "scenario": null, "printed_overrides": {}, "planted_defects": []},
+    "06_home_loan_baseline":         {"expected_status": "ok",            "expected_verdict": "GREEN", "scenario": null, "printed_overrides": {}, "planted_defects": []},
+    "07_prepay_penalty":             {"expected_status": "ok",            "expected_verdict": "AMBER", "scenario": {"prepay_month": 12, "prepay_amount_rs": "200000.00", "prepay_initiator": "borrower"}, "printed_overrides": {}, "planted_defects": []},
+    "08_credit_shield_insurance":    {"expected_status": "ok",            "expected_verdict": "RED",   "scenario": null, "printed_overrides": {}, "planted_defects": []},
+    "09_bounce_late_penalty":        {"expected_status": "ok",            "expected_verdict": "RED",   "scenario": {"bounces": 3, "late_months": 3}, "printed_overrides": {}, "planted_defects": []},
+    "10_moratorium_capitalized":     {"expected_status": "ok",            "expected_verdict": "RED",   "scenario": null, "printed_overrides": {}, "planted_defects": []},
+    "11_net_disbursal_mismatch":     {"expected_status": "needs_review",  "expected_reason": "NET_DISBURSAL_MISMATCH", "expected_verdict": null, "scenario": null, "printed_overrides": {"net_disbursal_rs": "490000.00"}, "planted_defects": ["printed net omits GST"]},
+    "12a_lender_reducing_fee":       {"expected_status": "ok",            "expected_verdict": "GREEN", "scenario": null, "printed_overrides": {}, "planted_defects": []},
+    "12b_lender_flat_low_headline":  {"expected_status": "ok",            "expected_verdict": "RED",   "scenario": null, "printed_overrides": {}, "planted_defects": []}
+  },
+  "pairs": {
+    "12": {"members": ["12a_lender_reducing_fee", "12b_lender_flat_low_headline"],
+           "expected_outcome": "WINNER", "expected_winner": "12a_lender_reducing_fee", "expected_saving_rs": "53742.36"}
+  }
+}
