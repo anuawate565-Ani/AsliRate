@@ -278,6 +278,24 @@ def _finalize_from_recon(
     return resp
 
 
+def _json_safe_value(value: Any) -> Any:
+    """Recursively convert Decimal/date/StrEnum values in raw drafts into JSON-safe primitives."""
+    if isinstance(value, dict):
+        return {str(k): _json_safe_value(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe_value(v) for v in value]
+    if isinstance(value, Decimal):
+        return f"{value:f}" if value.is_finite() else None
+    if hasattr(value, "isoformat") and callable(value.isoformat):
+        return value.isoformat()
+    if isinstance(value, float):
+        d = Decimal(str(value))
+        return f"{d:f}" if d.is_finite() else None
+    if value is None or isinstance(value, (str, int, bool)):
+        return value
+    return None
+
+
 def _handle_r0_draft(
     *,
     raw_offer: dict[str, Any],
@@ -292,7 +310,7 @@ def _handle_r0_draft(
     db_path: str | None = None,
 ) -> AnalyzeResponse:
     """Persist a total, audit-safe R0 SCHEMA_INVALID draft and return HTTP 200 needs_review (§9.9)."""
-    safe_draft = dict(raw_offer)
+    safe_draft = _json_safe_value(dict(raw_offer))
     sanitized_stated, stated_issues = sanitize_stated_dict(raw_offer.get("stated"))
     if "stated" in raw_offer or any(v is not None for v in sanitized_stated.values()):
         safe_draft["stated"] = sanitized_stated
@@ -722,6 +740,23 @@ def _flatten_canonical_leaves(data: dict[str, Any], prefix: str = "") -> dict[st
     return out
 
 
+def _canonical_leaf_equal(a: Any, b: Any) -> bool:
+    """Compare two flattened leaf values, treating numerically equal decimals as identical (§9.9)."""
+    if a == b:
+        return True
+    if a is None or b is None or isinstance(a, bool) or isinstance(b, bool):
+        return False
+    if isinstance(a, (str, int, Decimal)) and isinstance(b, (str, int, Decimal)):
+        try:
+            da = Decimal(str(a).strip())
+            db = Decimal(str(b).strip())
+            if da.is_finite() and db.is_finite():
+                return da == db
+        except Exception:
+            return False
+    return False
+
+
 def run_corrected(
     offer: Offer,
     *,
@@ -736,11 +771,16 @@ def run_corrected(
     if offer.source is None:
         raise CorrectionConflict("Corrected offer must carry original source metadata.")
 
-    baseline = storage.load_correction_baseline(
-        offer_id=offer.offer_id,
-        text_sha256=offer.source.text_sha256,
-        path=db_path,
-    )
+    try:
+        baseline = storage.load_correction_baseline(
+            offer_id=offer.offer_id,
+            text_sha256=offer.source.text_sha256,
+            path=db_path,
+        )
+    except storage.CorruptedAuditRecord as exc:
+        raise CorrectionConflict(
+            "The original correction record is unavailable or corrupted. Re-submit the source document."
+        ) from exc
     if baseline is None:
         raise CorrectionConflict("No unexpired correction baseline found for this offer.")
 
@@ -752,7 +792,11 @@ def run_corrected(
         if cand_stated[key] != base_stated[key]:
             raise CorrectionConflict("Printed stated figures are immutable and cannot be edited.")
 
-    # Validate confirmed_paths: no duplicates, must exist as allowlisted leaf path
+    # Validate confirmed_paths: strings only, non-empty, no duplicates, allowlisted leaf path
+    if not isinstance(confirmed_paths, list) or any(
+        not isinstance(p, str) or not p.strip() or p != p.strip() for p in confirmed_paths
+    ):
+        raise ValueError("Invalid confirmed_paths entries.")
     if len(confirmed_paths) != len(set(confirmed_paths)):
         raise ValueError("Duplicate paths in confirmed_paths.")
     cand_leaves = _flatten_canonical_leaves(cand_dict)
@@ -768,7 +812,7 @@ def run_corrected(
     changed_paths = sorted(
         k
         for k in (set(cand_leaves.keys()) | set(base_leaves.keys()))
-        if cand_leaves.get(k) != base_leaves.get(k)
+        if not _canonical_leaf_equal(cand_leaves.get(k), base_leaves.get(k))
         and not k.startswith("stress.")
     )
 
@@ -787,10 +831,11 @@ def run_corrected(
     }
     validated = Offer.model_validate(rebuilt)
 
-    # Preserve baseline evidence status and R6 precision
+    # Preserve baseline evidence status, unresolved non-leaf blocking issues, and R6 precision
     rmeta = reconcile_offer(
         validated,
         baseline_evidence_status=baseline.field_evidence_status,
+        baseline_blocking_issues=baseline.blocking_issues,
         confirmed_paths=confirmed_set,
         r6_precision_d_override=baseline.r6_emi_precision_d,
         r6_precision_source_override="baseline",

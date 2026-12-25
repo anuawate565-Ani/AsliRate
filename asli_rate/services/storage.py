@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
+from contextlib import closing
 import json
 import re
 import sqlite3
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
+from enum import StrEnum
 from pathlib import Path
 from typing import Annotated, Any
 
-from pydantic import BeforeValidator, Field, StrictStr
+from pydantic import BeforeValidator, Field, StrictBool, StrictInt, StrictStr, ValidationError
 
 from asli_rate.config import (
     APR_CONVENTION,
@@ -19,9 +21,26 @@ from asli_rate.config import (
     get_db_path,
     get_retention_days,
 )
-from asli_rate.domain.enums import EvidenceStatus, SourceKind
-from asli_rate.domain.schemas import StrictModel
+from asli_rate.domain.enums import EvidenceStatus, ReconSeverity, SourceKind
+from asli_rate.domain.schemas import ReconIssue, StrictModel
 from asli_rate.extract.envelope import STATED_KEYS, sanitize_stated_dict
+
+_CANONICAL_ENVELOPE_KEYS = frozenset(
+    {
+        "offer_id",
+        "text_sha256",
+        "source_kind",
+        "raw_draft",
+        "stated_snapshot",
+        "reset_clause_present",
+        "field_evidence_status",
+        "r6_emi_precision_d",
+    }
+)
+
+
+class CorruptedAuditRecord(ValueError):
+    """Stored audit row is corrupted or violates the canonical correction-baseline schema."""
 
 _CREATE_SQL = """
 CREATE TABLE IF NOT EXISTS audit_log (
@@ -86,9 +105,10 @@ class CorrectionBaseline(StrictModel):
     source_kind: SourceKind
     raw_draft: dict[str, Any]
     stated_snapshot: StatedSnapshot
-    reset_clause_present: bool
+    reset_clause_present: StrictBool
     field_evidence_status: dict[str, EvidenceStatus]
-    r6_emi_precision_d: int | None = Field(None, ge=0, le=2)
+    r6_emi_precision_d: StrictInt | None = Field(None, ge=0, le=2)
+    blocking_issues: list[ReconIssue] = Field(default_factory=list)
 
 
 def _connect(path: str | None = None) -> sqlite3.Connection:
@@ -100,7 +120,7 @@ def _connect(path: str | None = None) -> sqlite3.Connection:
 
 
 def init_db(path: str | None = None) -> None:
-    with _connect(path) as conn:
+    with closing(_connect(path)) as conn:
         conn.executescript(_CREATE_SQL)
         conn.commit()
 
@@ -109,17 +129,34 @@ def _scrub_obj(obj: Any, *, forbidden_exact: str | None) -> Any:
     if isinstance(obj, dict):
         out: dict[str, Any] = {}
         for k, v in obj.items():
+            if not isinstance(k, str):
+                k = str(k)
             if k in _STRIP_KEYS or k == "reset_clause_text":
                 continue
             out[k] = _scrub_obj(v, forbidden_exact=forbidden_exact)
         return out
     if isinstance(obj, list):
         return [_scrub_obj(x, forbidden_exact=forbidden_exact) for x in obj]
+    if isinstance(obj, tuple):
+        return [_scrub_obj(x, forbidden_exact=forbidden_exact) for x in obj]
+    if isinstance(obj, Decimal):
+        return f"{obj:f}" if obj.is_finite() else None
+    if isinstance(obj, datetime):
+        return obj.isoformat()
+    if isinstance(obj, date):
+        return obj.isoformat()
+    if isinstance(obj, StrEnum):
+        return obj.value
     if isinstance(obj, str):
         if forbidden_exact and forbidden_exact in obj:
             return "[REDACTED_CLAUSE]"
         return obj
-    return obj
+    if obj is None or isinstance(obj, (bool, int, float)):
+        if isinstance(obj, float):
+            d = Decimal(str(obj))
+            return f"{d:f}" if d.is_finite() else None
+        return obj
+    return None
 
 
 def _extract_reset_clause(raw_offer: Any) -> tuple[bool, str | None]:
@@ -183,7 +220,7 @@ def _now_iso(now: datetime | None = None) -> str:
 def purge_expired(now: datetime | None = None, path: str | None = None) -> int:
     init_db(path)
     cutoff = _now_iso(now)
-    with _connect(path) as conn:
+    with closing(_connect(path)) as conn:
         cur = conn.execute("DELETE FROM audit_log WHERE retain_until <= ?", (cutoff,))
         conn.commit()
         return cur.rowcount
@@ -237,7 +274,7 @@ def log_analysis(
     )
     _ = confirmed_paths  # kept in API signature; stored via server-derived changed/status maps
 
-    with _connect(path) as conn:
+    with closing(_connect(path)) as conn:
         cur = conn.execute(
             """
             INSERT INTO audit_log (
@@ -279,13 +316,17 @@ def load_correction_baseline(
     now: datetime | None = None,
     path: str | None = None,
 ) -> CorrectionBaseline | None:
-    """Load earliest unexpired non-user_corrected audit row as CorrectionBaseline (§15.2)."""
+    """Load earliest unexpired non-user_corrected audit row as CorrectionBaseline (§15.2).
+
+    Raises CorruptedAuditRecord if the stored envelope or result metadata is corrupted
+    or inconsistent with SQL row identity, so financial ambiguity can never be silently cleared.
+    """
     init_db(path)
     cutoff = _now_iso(now)
-    with _connect(path) as conn:
+    with closing(_connect(path)) as conn:
         row = conn.execute(
             """
-            SELECT input_json
+            SELECT offer_id, text_sha256, source_kind, input_json, result_json
             FROM audit_log
             WHERE offer_id = ?
               AND text_sha256 = ?
@@ -298,19 +339,76 @@ def load_correction_baseline(
         ).fetchone()
     if row is None:
         return None
-    env = json.loads(row["input_json"])
-    return CorrectionBaseline(
-        offer_id=env["offer_id"],
-        text_sha256=env["text_sha256"],
-        source_kind=SourceKind(env["source_kind"]),
-        raw_draft=env["raw_draft"],
-        stated_snapshot=StatedSnapshot.model_validate(env["stated_snapshot"]),
-        reset_clause_present=bool(env["reset_clause_present"]),
-        field_evidence_status={
-            k: EvidenceStatus(v) for k, v in (env.get("field_evidence_status") or {}).items()
-        },
-        r6_emi_precision_d=env.get("r6_emi_precision_d"),
-    )
+
+    try:
+        env = json.loads(row["input_json"])
+    except (TypeError, json.JSONDecodeError, ValueError) as exc:
+        raise CorruptedAuditRecord("Stored audit input_json is unreadable.") from exc
+
+    if not isinstance(env, dict) or set(env.keys()) != _CANONICAL_ENVELOPE_KEYS:
+        raise CorruptedAuditRecord("Stored audit input_json has invalid envelope keys.")
+
+    if (
+        env["offer_id"] != row["offer_id"]
+        or env["offer_id"] != offer_id
+        or env["text_sha256"] != row["text_sha256"]
+        or env["text_sha256"] != text_sha256
+        or env["source_kind"] != row["source_kind"]
+    ):
+        raise CorruptedAuditRecord("Stored audit envelope identity does not match row metadata.")
+
+    if not isinstance(env["raw_draft"], dict):
+        raise CorruptedAuditRecord("Stored audit raw_draft must be an object.")
+    if not isinstance(env["reset_clause_present"], bool):
+        raise CorruptedAuditRecord("Stored audit reset_clause_present must be a boolean.")
+    raw_ev_status = env["field_evidence_status"]
+    if not isinstance(raw_ev_status, dict):
+        raise CorruptedAuditRecord("Stored audit field_evidence_status must be an object.")
+
+    r6_prec = env["r6_emi_precision_d"]
+    if r6_prec is not None and (
+        isinstance(r6_prec, bool) or type(r6_prec) is not int or r6_prec not in (0, 1, 2)
+    ):
+        raise CorruptedAuditRecord("Stored audit r6_emi_precision_d is invalid.")
+
+    # Parse result_json to preserve unresolved non-leaf blocking issues across correction.
+    try:
+        res_obj = json.loads(row["result_json"])
+    except (TypeError, json.JSONDecodeError, ValueError) as exc:
+        raise CorruptedAuditRecord("Stored audit result_json is unreadable.") from exc
+    if not isinstance(res_obj, dict):
+        raise CorruptedAuditRecord("Stored audit result_json must be an object.")
+    recon_obj = res_obj.get("reconciliation")
+    if not isinstance(recon_obj, dict):
+        raise CorruptedAuditRecord("Stored audit result_json is missing reconciliation metadata.")
+    raw_issues = recon_obj.get("issues")
+    if not isinstance(raw_issues, list):
+        raise CorruptedAuditRecord("Stored audit reconciliation.issues must be a list.")
+
+    try:
+        parsed_issues = [ReconIssue.model_validate(item) for item in raw_issues]
+        blocking_issues = [i for i in parsed_issues if i.severity == ReconSeverity.BLOCKING]
+        ev_status_map: dict[str, EvidenceStatus] = {}
+        for k, v in raw_ev_status.items():
+            if not isinstance(k, str) or not isinstance(v, str):
+                raise CorruptedAuditRecord("Stored audit field_evidence_status entry is invalid.")
+            ev_status_map[k] = EvidenceStatus(v)
+
+        return CorrectionBaseline(
+            offer_id=env["offer_id"],
+            text_sha256=env["text_sha256"],
+            source_kind=SourceKind(env["source_kind"]),
+            raw_draft=env["raw_draft"],
+            stated_snapshot=StatedSnapshot.model_validate(env["stated_snapshot"]),
+            reset_clause_present=env["reset_clause_present"],
+            field_evidence_status=ev_status_map,
+            r6_emi_precision_d=r6_prec,
+            blocking_issues=blocking_issues,
+        )
+    except CorruptedAuditRecord:
+        raise
+    except (ValidationError, ValueError, TypeError) as exc:
+        raise CorruptedAuditRecord("Stored audit baseline failed schema validation.") from exc
 
 
 def recent(
@@ -321,7 +419,7 @@ def recent(
     """Return recent unexpired audit rows (filtering retain_until > now_utc directly in SQL)."""
     init_db(path)
     cutoff = _now_iso(now)
-    with _connect(path) as conn:
+    with closing(_connect(path)) as conn:
         rows = conn.execute(
             """
             SELECT id, created_at, retain_until, request_id, offer_id, is_synthetic,
@@ -340,7 +438,7 @@ def recent(
 
 def delete_row(row_id: int, path: str | None = None) -> bool:
     init_db(path)
-    with _connect(path) as conn:
+    with closing(_connect(path)) as conn:
         cur = conn.execute("DELETE FROM audit_log WHERE id = ?", (row_id,))
         conn.commit()
         return cur.rowcount > 0
@@ -348,7 +446,7 @@ def delete_row(row_id: int, path: str | None = None) -> bool:
 
 def delete_all(path: str | None = None) -> int:
     init_db(path)
-    with _connect(path) as conn:
+    with closing(_connect(path)) as conn:
         cur = conn.execute("DELETE FROM audit_log")
         count = cur.rowcount
         conn.commit()

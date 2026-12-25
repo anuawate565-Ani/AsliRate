@@ -81,7 +81,8 @@ def test_oracle_does_not_import_asli_rate() -> None:
 
 def test_expected_json_oracle_hash_matches() -> None:
     expected = json.loads(EXPECTED_PATH.read_text(encoding="utf-8"))
-    actual_sha = hashlib.sha256(REFERENCE_PATH.read_bytes()).hexdigest()
+    # Normalize line endings so Windows CRLF checkouts match the LF-hashed oracle digest.
+    actual_sha = hashlib.sha256(REFERENCE_PATH.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     assert expected["oracle_sha256"] == actual_sha, (
         "Oracle changed. Regenerate deliberately, review the diff, then update the hash."
     )

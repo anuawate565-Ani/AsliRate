@@ -54,23 +54,147 @@ _ZERO_RS = Decimal("0.00")
 _HUNDRED = Decimal("100")
 _TWELVE_HUNDRED = Decimal("1200")
 
-# Exact boundary-aware numeric grammar from §9.3
+# Exact boundary-aware numeric grammar from §9.3 (linear-time, non-overlapping whitespace)
 _NUM_TOKEN = r"(?:\d{1,2}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
+_VALID_INT_GROUP_RE = re.compile(r"^(?:\d{1,2}(?:,\d{2})*,\d{3}|\d{1,3}(?:,\d{3})+|\d+)$")
+_RAW_NUM_SPAN_RE = re.compile(r"(?<![\d,])\d[\d,]*(?:\.\d+)?(?!(?:\.\d|\d))")
 _CURR = r"(?:(?:rs\.?|inr|₹)\s*)?"
 _EMI_LABEL = r"(?:emis?|equated\s+monthly\s+instal?lments?)"
-_EMI_CONNECTOR = r"(?:\s+(?:of|is|are|amounting\s+to)|\s*[:=])"
+_EMI_CONNECTOR = r"(?:\s+(?:of|is|are|amounting\s+to)\s+|\s*[:=]\s*|\s+)"
 _NUM_END = r"(?!(?:\.\d|,\d|\d))"
 _EMI_FORM_A_RE = re.compile(
-    rf"\b{_EMI_LABEL}\b(?:\s+(?:amount|value))?(?:{_EMI_CONNECTOR})?\s*{_CURR}(?<![\d,])(?P<num>{_NUM_TOKEN}){_NUM_END}",
+    rf"\b{_EMI_LABEL}\b(?:\s+(?:amount|value))?{_EMI_CONNECTOR}{_CURR}(?<![\d,])(?P<num>{_NUM_TOKEN}){_NUM_END}",
     re.IGNORECASE,
 )
 _EMI_FORM_B_RE = re.compile(
-    rf"{_CURR}(?<![\d,])(?P<num>{_NUM_TOKEN}){_NUM_END}\s*(?:per\s+month|monthly)?\s*{_EMI_LABEL}\b",
+    rf"{_CURR}(?<![\d,])(?P<num>{_NUM_TOKEN}){_NUM_END}(?:\s+(?:per\s+month|monthly))?\s+{_EMI_LABEL}\b",
     re.IGNORECASE,
 )
-_INVALID_GROUPING_RE = re.compile(r"\b\d{1,3}(?:,\d{1,2})(?!\d)\b")
+_EMI_CONTEXT_LABEL_RE = re.compile(rf"\b{_EMI_LABEL}\b", re.IGNORECASE)
 _GENERIC_NUM_RE = re.compile(rf"(?<![\d,])({_NUM_TOKEN}){_NUM_END}")
-_ANY_RAW_NUM_RE = re.compile(r"\d+(?:,\d+)*(?:\.\d+)?")
+
+# --- Bounded, conservative source-consistency detectors ---
+_LINE_SPLIT_RE = re.compile(r"[\r\n;]+")
+_FX_SYMBOL_RE = re.compile(
+    r"(?:(?:US|A|C|S|NZ|HK)\$|\$|€|£|¥)\s*\d[\d,]*(?:\.\d+)?(?!(?:\.\d|\d))"
+)
+_FX_CODE_WORDS = (
+    r"USD|EUR|GBP|JPY|AUD|CAD|SGD|CHF|AED|SAR|CNY|RMB|HKD|NZD|"
+    r"SEK|NOK|DKK|ZAR|KRW|MYR|THB|QAR|KWD|BHD|OMR"
+)
+_FX_CODE_BEFORE_NUM_RE = re.compile(
+    rf"(?<![A-Za-z])(?:{_FX_CODE_WORDS})(?![A-Za-z])\s*[:=]?\s*\d[\d,]*(?:\.\d+)?(?!(?:\.\d|\d))",
+    re.IGNORECASE,
+)
+_FX_NUM_BEFORE_CODE_RE = re.compile(
+    rf"(?<![\d,])\d[\d,]*(?:\.\d+)?(?!(?:\.\d|\d))\s*(?<![A-Za-z])(?:{_FX_CODE_WORDS})(?![A-Za-z])",
+    re.IGNORECASE,
+)
+_FX_PHRASE_RE = re.compile(
+    rf"\b(?:payable|denominated|repayable|repaid|billed|charged|settled|invoiced)\s+in\s+"
+    rf"(?:foreign\s+currency|us\s+dollars?|dollars?|euros?|pounds?(?:\s+sterling)?|"
+    rf"british\s+pounds?|japanese\s+yen|dirhams?|riyals?|swiss\s+francs?|{_FX_CODE_WORDS})\b",
+    re.IGNORECASE,
+)
+_FX_WORD_AMT_RE = re.compile(
+    r"(?<![\d,])\d[\d,]*(?:\.\d+)?(?!(?:\.\d|\d))\s*"
+    r"(?:us\s+dollars?|dollars?|euros?|pounds?\s+sterling|british\s+pounds?|"
+    r"japanese\s+yen|dirhams?|riyals?|swiss\s+francs?)\b",
+    re.IGNORECASE,
+)
+
+# Contractual interest-rate candidate detection (R3d AMBIGUOUS_RATE)
+_RATE_PCT_NUM = r"(?P<num>\d+(?:\.\d+)?)\s*(?:%|per\s+cent|percent)"
+_RATE_UNIT = r"(?P<unit>p\.?\s*a\.?|per\s+annum|annual(?:ly)?|p\.?\s*m\.?|per\s+month|monthly|flat|reducing)"
+_RATE_LABEL_RE = re.compile(
+    rf"(?:(?:advertised|stated|contractual|effective|applicable|revised|reset|floating|fixed|"
+    rf"borrowing|nominal|reducing(?:\s+balance)?|flat|coupon|interest)\s+(?:interest\s+)?rate|"
+    rf"rate\s+of\s+interest|\broi\b|reset\s+to|interest\s+at|interest\s+@)"
+    rf"\s*(?:is|of|at|:|=|-)?\s*{_RATE_PCT_NUM}(?:\s*{_RATE_UNIT})?",
+    re.IGNORECASE,
+)
+_RATE_UNIT_RE = re.compile(
+    rf"(?<![\d.]){_RATE_PCT_NUM}\s*{_RATE_UNIT}",
+    re.IGNORECASE,
+)
+_RATE_RANGE_RE = re.compile(
+    r"(?<![\d.])(?P<lo>\d+(?:\.\d+)?)\s*(?:%|per\s+cent|percent)?\s*(?:to|[-–—])\s*"
+    r"(?P<hi>\d+(?:\.\d+)?)\s*(?:%|per\s+cent|percent)(?:\s*(?P<unit>p\.?\s*a\.?|per\s+annum|annual(?:ly)?|p\.?\s*m\.?|per\s+month|monthly))?",
+    re.IGNORECASE,
+)
+_NON_CONTRACTUAL_RATE_PREFIX_RE = re.compile(
+    r"\b(?:apr|annual\s+percentage\s+rate|gst|tax|vat|tds|cess|"
+    r"processing\s+(?:fee|charge)|origination\s+fee|admin(?:istrative)?\s+fee|"
+    r"documentation\s+(?:fee|charge)|stamp\s+duty|commission|brokerage|"
+    r"insurance|valuation|legal|prepay(?:ment)?|foreclos(?:ure)?|pre-?closure|"
+    r"part-?payment|late(?:\s+payment)?|penal(?:ty)?|bounce|overdue|default|"
+    r"ltv|loan[- ]to[- ]value|margin|cashback|discount|rebate|subsidy|down\s+payment)\b",
+    re.IGNORECASE,
+)
+_MONTHLY_UNIT_RE = re.compile(r"^(?:p\.?\s*m\.?|per\s+month|monthly)$", re.IGNORECASE)
+_ANNUAL_UNIT_RE = re.compile(r"^(?:p\.?\s*a\.?|per\s+annum|annual(?:ly)?)$", re.IGNORECASE)
+
+# Zero-charge & penalty contradiction patterns
+_CHARGE_KIND_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "processing_fee",
+        re.compile(
+            r"\b(?:processing|origination|application|admin(?:istrative)?|convenience|login)\s+(?:fees?|charges?)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "insurance",
+        re.compile(
+            r"\b(?:insurance\s+(?:premium|charges?|fees?)|credit\s+shield|credit\s+life|loan\s+insurance)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "other_charge",
+        re.compile(
+            r"\b(?:documentation|legal|valuation|cersai|cibil|technical|platform|service|onboarding|file|account\s+opening|disbursal|maintenance|joining|annual)\s+(?:fees?|charges?)\b|\bstamp\s+duty\b",
+            re.IGNORECASE,
+        ),
+    ),
+)
+_PENALTY_PATTERNS: dict[str, tuple[re.Pattern[str], str]] = {
+    "penalties.bounce_charge_rs": (
+        re.compile(r"\b(?:bounce|dishonou?r|nach\s+return|ecs\s+return)\s+(?:charges?|fees?)\b", re.IGNORECASE),
+        "rs",
+    ),
+    "penalties.late_charge_rs": (
+        re.compile(r"\b(?:late(?:\s+payment)?|overdue|penal(?:ty)?)\s+(?:charges?|fees?)\b", re.IGNORECASE),
+        "rs",
+    ),
+    "penalties.late_charge_pct_per_month": (
+        re.compile(r"\b(?:late(?:\s+payment)?|overdue|penal(?:ty)?)\s+(?:charges?|fees?|interest)\b", re.IGNORECASE),
+        "pct",
+    ),
+    "penalties.prepayment_charge_pct": (
+        re.compile(r"\b(?:pre-?pay(?:ment)?|foreclos(?:ure)?|pre-?closure|part-?payment)\s+(?:charges?|fees?|penalt(?:y|ies))\b", re.IGNORECASE),
+        "pct",
+    ),
+    "penalties.prepayment_charge_amount_rs": (
+        re.compile(r"\b(?:pre-?pay(?:ment)?|foreclos(?:ure)?|pre-?closure|part-?payment)\s+(?:charges?|fees?|penalt(?:y|ies))\b", re.IGNORECASE),
+        "rs",
+    ),
+}
+_INR_AMT_RE = re.compile(
+    r"(?:rs\.?|inr|₹)\s*(?P<num>\d[\d,]*(?:\.\d+)?)(?!(?:\.\d|\d))",
+    re.IGNORECASE,
+)
+_PCT_AMT_RE = re.compile(r"(?<![\d.])(?P<num>\d+(?:\.\d+)?)\s*(?:%|per\s+cent|percent)", re.IGNORECASE)
+_TAX_LINE_PREFIX_RE = re.compile(r"^\s*(?:gst|tax|printed\s+gst|printed\s+net|printed\s+emi|printed\s+apr|total\s+amount|total\s+interest)\b", re.IGNORECASE)
+_ZERO_WORD_RE = re.compile(r"\b(?:nil|none|waived|zero|no\s+(?:separate\s+)?(?:fixed\s+)?(?:processing|origination|application|admin|documentation|legal|valuation|insurance|bounce|late|overdue|penal|pre-?pay(?:ment)?|foreclos(?:ure)?|pre-?closure|part-?payment|service|platform|file|joining|annual|hidden)\s+(?:fees?|charges?|penalt(?:y|ies))|no\s+fees?|no\s+charges?|fee[- ]free|charge[- ]free)\b", re.IGNORECASE)
+_ZERO_TAX_ONLY_RE = re.compile(r"\bno\s+tax\s+applies\b", re.IGNORECASE)
+
+
+def _is_valid_grouping(raw_tok: str) -> bool:
+    int_part = raw_tok.split(".", 1)[0]
+    if "," not in int_part:
+        return True
+    return _VALID_INT_GROUP_RE.fullmatch(int_part) is not None
 
 
 def _norm_for_emi(text: str) -> str:
@@ -78,6 +202,12 @@ def _norm_for_emi(text: str) -> str:
     s = re.sub(r"[\u00a0\u2007\u202f]+", " ", text)
     s = re.sub(r"\brupees\b", "Rs", s, flags=re.IGNORECASE)
     return s
+
+
+def _normalize_nfkc_preserve_case(raw: str) -> str:
+    import unicodedata
+
+    return " ".join(unicodedata.normalize("NFKC", raw).split())
 
 
 def parse_emi_precision(
@@ -95,18 +225,22 @@ def parse_emi_precision(
     norm = _norm_for_emi(quote)
     target = q2(validated_emi_rs)
 
-    # Reject malformed grouping adjacent to EMI context (e.g. "EMI ₹12,34")
+    # Detect malformed comma grouping adjacent to an EMI label in O(n) time
     has_invalid_grouping = False
-    for m in _INVALID_GROUPING_RE.finditer(norm):
-        start, end = m.span()
-        window = norm[max(0, start - 25) : min(len(norm), end + 25)]
-        if re.search(_EMI_LABEL, window, re.IGNORECASE):
-            has_invalid_grouping = True
+    for m in _RAW_NUM_SPAN_RE.finditer(norm):
+        raw_num = m.group(0)
+        if "," in raw_num and not _is_valid_grouping(raw_num):
+            start, end = m.span()
+            window = norm[max(0, start - 25) : min(len(norm), end + 25)]
+            if _EMI_CONTEXT_LABEL_RE.search(window):
+                has_invalid_grouping = True
 
     spans: dict[tuple[int, int], str] = {}
     for pattern in (_EMI_FORM_A_RE, _EMI_FORM_B_RE):
         for m in pattern.finditer(norm):
-            spans[m.span("num")] = m.group("num")
+            tok = m.group("num")
+            if _is_valid_grouping(tok):
+                spans[m.span("num")] = tok
 
     if not spans:
         if has_invalid_grouping:
@@ -527,6 +661,323 @@ def _first_blocking_reason(issues: list[ReconIssue]) -> ReconCode | None:
     return ReconCode.UNSUPPORTED_STRUCTURE
 
 
+def _detect_foreign_currency_obligations(source_text: str) -> list[ReconIssue]:
+    """Detect non-INR currency payment obligations in source text (linear-time, conservative)."""
+    if not source_text:
+        return []
+    text = _normalize_nfkc_preserve_case(source_text)
+    if (
+        _FX_SYMBOL_RE.search(text)
+        or _FX_CODE_BEFORE_NUM_RE.search(text)
+        or _FX_NUM_BEFORE_CODE_RE.search(text)
+        or _FX_PHRASE_RE.search(text)
+        or _FX_WORD_AMT_RE.search(text)
+    ):
+        return [
+            ReconIssue(
+                code=ReconCode.UNSUPPORTED_STRUCTURE,
+                severity=ReconSeverity.BLOCKING,
+                path="",
+                message="Source document references a non-INR (foreign-currency) payment obligation; AsliRate supports INR-only loans.",
+            )
+        ]
+    return []
+
+
+def _parse_rate_decimal(raw: str) -> Decimal | None:
+    try:
+        d = Decimal(raw)
+    except InvalidOperation:
+        return None
+    if not d.is_finite() or d < Decimal("0") or d > Decimal("1000"):
+        return None
+    return d
+
+
+def _annualize_rate(val: Decimal, unit: str | None) -> Decimal:
+    if unit and _MONTHLY_UNIT_RE.fullmatch(unit.strip()):
+        return (val * Decimal("12")).quantize(Decimal("0.0001"))
+    return val.quantize(Decimal("0.0001"))
+
+
+def _local_prefix_is_non_contractual(clause: str, match_start: int) -> bool:
+    prefix = clause[max(0, match_start - 48) : match_start]
+    # Keep check bounded to the immediate sub-clause after the last comma/paren/colon break?
+    # Keep commas when phrases like "late payment, penal" exist; split only at sentence/conjunction breaks.
+    parts = re.split(r"[.(?!]|\b(?:while|whereas|and|but|however)\b", prefix, flags=re.IGNORECASE)
+    tail = parts[-1] if parts else prefix
+    return _NON_CONTRACTUAL_RATE_PREFIX_RE.search(tail) is not None
+
+
+def _detect_ambiguous_rate_candidates(
+    source_text: str,
+    offer: Offer,
+    *,
+    rate_confirmed: bool = False,
+) -> list[ReconIssue]:
+    """Detect conflicting contractual interest-rate candidates (R3d AMBIGUOUS_RATE)."""
+    if not source_text or rate_confirmed:
+        return []
+
+    candidates: set[Decimal] = set()
+    # Split on line/semicolon boundaries for bounded O(n) local analysis
+    for raw_clause in _LINE_SPLIT_RE.split(source_text):
+        clause = " ".join(raw_clause.split())
+        if not clause:
+            continue
+        matched_spans: list[tuple[int, int]] = []
+
+        # 1. Explicit rate ranges (e.g. "12% to 16% p.a.")
+        for m in _RATE_RANGE_RE.finditer(clause):
+            if _local_prefix_is_non_contractual(clause, m.start()):
+                continue
+            unit = m.group("unit")
+            # Only treat a bare range as interest rate if it has a unit or explicit rate label nearby
+            prefix = clause[max(0, m.start() - 40) : m.start()]
+            if not unit and not re.search(r"\b(?:interest|rate|roi|coupon)\b", prefix, re.IGNORECASE):
+                continue
+            lo_val = _parse_rate_decimal(m.group("lo"))
+            hi_val = _parse_rate_decimal(m.group("hi"))
+            if lo_val is not None:
+                candidates.add(_annualize_rate(lo_val, unit))
+            if hi_val is not None:
+                candidates.add(_annualize_rate(hi_val, unit))
+            matched_spans.append(m.span())
+
+        # 2. Labelled rate mentions (e.g. "interest rate: 12.00%", "ROI 14.5%", "reset to 15%")
+        for m in _RATE_LABEL_RE.finditer(clause):
+            if _local_prefix_is_non_contractual(clause, m.start()):
+                continue
+            num_start, num_end = m.span("num")
+            if any(s <= num_start and num_end <= e for s, e in matched_spans):
+                continue
+            val = _parse_rate_decimal(m.group("num"))
+            if val is not None:
+                candidates.add(_annualize_rate(val, m.group("unit")))
+                matched_spans.append((num_start, num_end))
+
+        # 3. Unit-qualified rate mentions (e.g. "12.00% p.a.", "1.5% per month", "10.5% flat")
+        for m in _RATE_UNIT_RE.finditer(clause):
+            if _local_prefix_is_non_contractual(clause, m.start()):
+                continue
+            num_start, num_end = m.span("num")
+            if any(s <= num_start and num_end <= e for s, e in matched_spans):
+                continue
+            val = _parse_rate_decimal(m.group("num"))
+            if val is not None:
+                candidates.add(_annualize_rate(val, m.group("unit")))
+                matched_spans.append((num_start, num_end))
+
+    if len(candidates) > 1:
+        sorted_rates = ", ".join(f"{r.normalize():f}%" for r in sorted(candidates))
+        return [
+            ReconIssue(
+                code=ReconCode.AMBIGUOUS_RATE,
+                severity=ReconSeverity.BLOCKING,
+                path="rate.headline_pct",
+                message=(
+                    f"Source document contains conflicting contractual interest-rate candidates "
+                    f"({sorted_rates}). Confirm the applicable rate."
+                ),
+            )
+        ]
+
+    if len(candidates) == 1:
+        only = next(iter(candidates))
+        headline = offer.rate.headline_pct.quantize(Decimal("0.0001"))
+        if only != headline:
+            return [
+                ReconIssue(
+                    code=ReconCode.AMBIGUOUS_RATE,
+                    severity=ReconSeverity.BLOCKING,
+                    path="rate.headline_pct",
+                    message=(
+                        f"Extracted headline rate ({headline.normalize():f}%) does not match the "
+                        f"contractual interest rate stated in the document ({only.normalize():f}%)."
+                    ),
+                )
+            ]
+
+    return []
+
+
+def _extract_positive_amounts(clause: str) -> tuple[bool, bool]:
+    """Return (has_positive_rs, has_positive_pct) in a single clause."""
+    has_pos_rs = False
+    has_pos_pct = False
+    for m in _INR_AMT_RE.finditer(clause):
+        tok = m.group("num")
+        if _is_valid_grouping(tok):
+            try:
+                if Decimal(tok.replace(",", "")) > Decimal("0"):
+                    has_pos_rs = True
+            except InvalidOperation:
+                pass
+    for m in _PCT_AMT_RE.finditer(clause):
+        try:
+            if Decimal(m.group("num")) > Decimal("0"):
+                has_pos_pct = True
+        except InvalidOperation:
+            pass
+    return has_pos_rs, has_pos_pct
+
+
+def _detect_zero_charge_contradictions(
+    source_text: str,
+    offer: Offer,
+    *,
+    confirmed_paths: set[str] | None = None,
+) -> list[ReconIssue]:
+    """Detect zero-charge / zero-penalty contradictions against the source document."""
+    if not source_text:
+        return []
+    confirmed = confirmed_paths or set()
+    issues: list[ReconIssue] = []
+
+    charge_pos_seen: dict[str, bool] = {}
+    charge_zero_seen: dict[str, bool] = {}
+    penalty_pos_seen: dict[str, tuple[bool, bool]] = {}  # path -> (rs, pct)
+    penalty_zero_seen: dict[str, tuple[bool, bool]] = {}  # path -> (rs, pct)
+
+    for raw_clause in _LINE_SPLIT_RE.split(source_text):
+        clause = " ".join(raw_clause.split())
+        if not clause:
+            continue
+        if _TAX_LINE_PREFIX_RE.search(clause) or _ZERO_TAX_ONLY_RE.search(clause):
+            continue
+
+        has_pos_rs, has_pos_pct = _extract_positive_amounts(clause)
+        # Skip tax percentages when evaluating a fee clause that explicitly mentions GST/tax rate
+        if has_pos_pct and re.search(r"\b(?:gst|tax)\b\s*(?:at|of|:)?\s*\d", clause, re.IGNORECASE):
+            has_pos_pct = False
+        has_zero_word = _ZERO_WORD_RE.search(clause) is not None
+        has_explicit_zero_rs = (
+            re.search(r"(?:rs\.?|inr|₹)\s*0+(?:\.0+)?(?!(?:\.\d|\d))", clause, re.IGNORECASE) is not None
+        )
+        has_explicit_zero_pct = (
+            re.search(r"\b0+(?:\.0+)?\s*(?:%|per\s+cent|percent)", clause, re.IGNORECASE) is not None
+        )
+        mentions_fixed_only_zero = bool(
+            has_zero_word and re.search(r"\b(?:fixed|flat\s+rupee|rupee)\b", clause, re.IGNORECASE)
+        )
+        mentions_pct_only_zero = bool(
+            has_zero_word and re.search(r"\b(?:percent(?:age)?)\b", clause, re.IGNORECASE)
+        )
+
+        # Charges (avoid matching penalty clauses as regular charges)
+        is_penalty_clause = any(pat.search(clause) for pat, _ in _PENALTY_PATTERNS.values())
+        if not is_penalty_clause:
+            for kind, pat in _CHARGE_KIND_PATTERNS:
+                if pat.search(clause):
+                    if has_pos_rs or has_pos_pct:
+                        charge_pos_seen[kind] = True
+                    elif has_zero_word or has_explicit_zero_rs or has_explicit_zero_pct:
+                        charge_zero_seen[kind] = True
+
+        # Penalties (unit-aware so "no separate fixed late fee" never contradicts a 3% late rate)
+        for path, (pat, unit) in _PENALTY_PATTERNS.items():
+            if not pat.search(clause):
+                continue
+            prev_rs, prev_pct = penalty_pos_seen.get(path, (False, False))
+            if has_pos_rs or has_pos_pct:
+                penalty_pos_seen[path] = (prev_rs or has_pos_rs, prev_pct or has_pos_pct)
+            else:
+                z_rs = has_explicit_zero_rs or (
+                    has_zero_word and not mentions_pct_only_zero
+                )
+                z_pct = has_explicit_zero_pct or (
+                    has_zero_word and not mentions_fixed_only_zero
+                )
+                if z_rs or z_pct:
+                    pz_rs, pz_pct = penalty_zero_seen.get(path, (False, False))
+                    penalty_zero_seen[path] = (pz_rs or z_rs, pz_pct or z_pct)
+
+    # 1. Self-contradictory zero vs positive fee claims in the source document
+    for kind in sorted(set(charge_pos_seen) & set(charge_zero_seen)):
+        issues.append(
+            ReconIssue(
+                code=ReconCode.EVIDENCE_VALUE_MISMATCH,
+                severity=ReconSeverity.BLOCKING,
+                path="charges",
+                message=f"Source document contains contradictory zero and positive '{kind}' statements.",
+            )
+        )
+
+    # 2. Unaccounted or zeroed-out charges relative to source document
+    for kind in sorted(charge_pos_seen):
+        matching_charges = [c for c in offer.charges if c.kind.value == kind]
+        if not matching_charges:
+            if "charges" not in confirmed:
+                issues.append(
+                    ReconIssue(
+                        code=ReconCode.EVIDENCE_VALUE_MISMATCH,
+                        severity=ReconSeverity.BLOCKING,
+                        path="charges",
+                        message=(
+                            f"Source document discloses a positive '{kind}' charge that is missing "
+                            f"from the extracted charge list."
+                        ),
+                    )
+                )
+        else:
+            all_zero = all(
+                (c.amount_rs is not None and c.amount_rs == Decimal("0"))
+                or (c.amount_pct is not None and c.amount_pct == Decimal("0"))
+                for c in matching_charges
+            )
+            if all_zero and "charges" not in confirmed:
+                issues.append(
+                    ReconIssue(
+                        code=ReconCode.EVIDENCE_VALUE_MISMATCH,
+                        severity=ReconSeverity.BLOCKING,
+                        path="charges",
+                        message=(
+                            f"Extracted '{kind}' charge is zero, contradicting a positive charge "
+                            f"stated in the source document."
+                        ),
+                    )
+                )
+
+    # 3. Penalty zero-vs-positive contradictions
+    pen = offer.penalties
+    penalty_values: dict[str, Decimal | None] = {
+        "penalties.bounce_charge_rs": pen.bounce_charge_rs,
+        "penalties.late_charge_rs": pen.late_charge_rs,
+        "penalties.late_charge_pct_per_month": pen.late_charge_pct_per_month,
+        "penalties.prepayment_charge_pct": pen.prepayment_charge_pct,
+        "penalties.prepayment_charge_amount_rs": pen.prepayment_charge_amount_rs,
+    }
+    for path in sorted(penalty_pos_seen):
+        pos_rs, pos_pct = penalty_pos_seen[path]
+        unit = _PENALTY_PATTERNS[path][1]
+        unit_pos = pos_rs if unit == "rs" else pos_pct
+        if not unit_pos:
+            continue
+        pz_rs, pz_pct = penalty_zero_seen.get(path, (False, False))
+        unit_zero = pz_rs if unit == "rs" else pz_pct
+        if unit_zero:
+            issues.append(
+                ReconIssue(
+                    code=ReconCode.EVIDENCE_VALUE_MISMATCH,
+                    severity=ReconSeverity.BLOCKING,
+                    path=path,
+                    message=f"Source document contains contradictory zero and positive statements for '{path}'.",
+                )
+            )
+        val = penalty_values[path]
+        if val is not None and val == Decimal("0") and path not in confirmed:
+            issues.append(
+                ReconIssue(
+                    code=ReconCode.EVIDENCE_VALUE_MISMATCH,
+                    severity=ReconSeverity.BLOCKING,
+                    path=path,
+                    message=f"Extracted '{path}' is zero, contradicting a positive charge stated in the source document.",
+                )
+            )
+
+    return issues
+
+
 def reconcile_offer(
     offer: Offer,
     *,
@@ -536,6 +987,7 @@ def reconcile_offer(
     prior_issues: list[ReconIssue] | None = None,
     manual_mode: bool = False,
     baseline_evidence_status: dict[str, EvidenceStatus] | None = None,
+    baseline_blocking_issues: list[ReconIssue] | None = None,
     confirmed_paths: set[str] | None = None,
     r6_precision_d_override: int | None = None,
     r6_precision_source_override: str | None = None,
@@ -547,7 +999,7 @@ def reconcile_offer(
     field_statuses: dict[str, EvidenceStatus] = {}
     confirmed = confirmed_paths or set()
 
-    # Step 1: Evidence checks (R2, R3, R3b, R3c)
+    # Step 1: Evidence checks (R2, R3, R3b, R3c, R3d, zero-charge, foreign-currency)
     if manual_mode:
         for path, val, _kind, _blocking in _collect_engine_leaves(offer):
             if val != "unknown":
@@ -577,7 +1029,57 @@ def reconcile_offer(
                             message=f"Field '{path}' requires explicit user confirmation.",
                         )
                     )
+        # Preserve non-leaf/unresolved baseline blocking issues (e.g. AMBIGUOUS_RATE, foreign-currency,
+        # unknown financial fields, zero-charge contradictions) so unrelated edits never clear them.
+        for b_issue in baseline_blocking_issues or []:
+            if b_issue.code == ReconCode.AMBIGUOUS_RATE and "rate.headline_pct" in confirmed:
+                continue
+            if b_issue.code == ReconCode.SCHEMA_INVALID:
+                # Schema validation is re-run on the corrected Offer itself
+                continue
+            if b_issue.code in (
+                ReconCode.EVIDENCE_MISSING,
+                ReconCode.EVIDENCE_NOT_IN_SOURCE,
+                ReconCode.EVIDENCE_VALUE_MISMATCH,
+                ReconCode.EVIDENCE_NOT_VERIFIED,
+            ) and b_issue.path in confirmed:
+                continue
+            if b_issue.code == ReconCode.EVIDENCE_VALUE_MISMATCH and b_issue.path in (
+                "charges",
+                "penalties.bounce_charge_rs",
+                "penalties.late_charge_rs",
+                "penalties.late_charge_pct_per_month",
+                "penalties.prepayment_charge_pct",
+                "penalties.prepayment_charge_amount_rs",
+            ):
+                # Keep unresolved contradictions unless explicitly confirmed at that path
+                if b_issue.path in confirmed:
+                    continue
+                issues.append(b_issue)
+                continue
+            if b_issue.code in (
+                ReconCode.AMBIGUOUS_RATE,
+                ReconCode.UNKNOWN_FIELD_DROPPED,
+                ReconCode.UNSUPPORTED_STRUCTURE,
+            ):
+                issues.append(b_issue)
     elif source_text is not None:
+        # Source-level consistency gates: foreign currency, ambiguous rates, zero-charge contradictions
+        issues.extend(_detect_foreign_currency_obligations(source_text))
+        issues.extend(
+            _detect_ambiguous_rate_candidates(
+                source_text,
+                offer,
+                rate_confirmed=("rate.headline_pct" in confirmed),
+            )
+        )
+        issues.extend(
+            _detect_zero_charge_contradictions(
+                source_text,
+                offer,
+                confirmed_paths=confirmed,
+            )
+        )
         for path, val, kind, is_blocking in _collect_engine_leaves(offer):
             if val == "unknown":
                 # Explicit unknown sentinel: routed to R9 (if cash-flow) or review-only (if regulatory)
