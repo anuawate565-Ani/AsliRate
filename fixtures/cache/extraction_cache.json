@@ -1,0 +1,2019 @@
+{
+  "3769ebe6c0b6daf20619743efc60e5d6abcea77a5137db8aeb1ad97c978c8401": {
+    "fixture": "01_bank_pl_reducing_fee",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Bank Personal Loan",
+        "lender_category": "commercial_bank",
+        "product_type": "personal_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "500000.00",
+        "tenure_months": 24,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "11.50",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_pct": "1.00",
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            }
+          }
+        ],
+        "stated": {
+          "net_disbursal_rs": "494100.00",
+          "gst_rs": "900.00",
+          "emi_rs": "23420.16",
+          "total_repayable_rs": "562083.79",
+          "total_interest_rs": "62083.79"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: commercial bank.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 500000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 24 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 11.50% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "charges.0.timing": {
+          "quote": "Charge (processing fee): 1.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.amount_pct": {
+          "quote": "Charge (processing fee): 1.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.tax.rate_pct": {
+          "quote": "GST applicable on processing fee: 18.00%.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 494100.00",
+          "page": 1
+        },
+        "stated.gst_rs": {
+          "quote": "Printed GST total: Rs 900.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 23420.16",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 562083.79",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 62083.79",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "charges.0.timing": 1.0,
+        "charges.0.amount_pct": 1.0,
+        "charges.0.tax.rate_pct": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.gst_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "b79df5d0e7493ea1380b4a41c0904645fd7a3913b243742c26d08602d512885f": {
+    "fixture": "02_nbfc_flat_insured",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo NBFC Flat Plus",
+        "lender_category": "nbfc_base",
+        "product_type": "nbfc_personal",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "500000.00",
+        "tenure_months": 24,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "12.00",
+          "basis": "flat",
+          "rate_type": "fixed"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_pct": "2.00",
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            }
+          },
+          {
+            "kind": "insurance",
+            "timing": "financed",
+            "amount_rs": "12000.00",
+            "tax": {
+              "status": "not_applicable"
+            },
+            "optional": null,
+            "label_text": "Insurance premium"
+          }
+        ],
+        "stated": {
+          "net_disbursal_rs": "488200.00",
+          "gst_rs": "1800.00",
+          "emi_rs": "26453.33",
+          "total_repayable_rs": "634879.99",
+          "total_interest_rs": "122879.99",
+          "apr_pct": "18.00"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: NBFC Base Layer.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: NBFC personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 500000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 24 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 12.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a flat rate.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "charges.0.timing": {
+          "quote": "Charge (processing fee): 2.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.amount_pct": {
+          "quote": "Charge (processing fee): 2.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.tax.rate_pct": {
+          "quote": "GST applicable on processing fee: 18.00%.",
+          "page": 1
+        },
+        "charges.1.timing": {
+          "quote": "Charge (Insurance premium): Rs 12000.00, financed into the loan.",
+          "page": 1
+        },
+        "charges.1.amount_rs": {
+          "quote": "Charge (Insurance premium): Rs 12000.00, financed into the loan.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 488200.00",
+          "page": 1
+        },
+        "stated.gst_rs": {
+          "quote": "Printed GST total: Rs 1800.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 26453.33",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 634879.99",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 122879.99",
+          "page": 1
+        },
+        "stated.apr_pct": {
+          "quote": "Printed APR: 18.00%",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "charges.0.timing": 1.0,
+        "charges.0.amount_pct": 1.0,
+        "charges.0.tax.rate_pct": 1.0,
+        "charges.1.timing": 1.0,
+        "charges.1.amount_rs": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.gst_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0,
+        "stated.apr_pct": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "53bdca68fb7c145744edfc91fd495b2bcf25510b2b5e0f58d61ad72b375df41b": {
+    "fixture": "03_gold_bullet_auction",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Gold Finance",
+        "lender_category": "nbfc_base",
+        "product_type": "gold_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "200000.00",
+        "tenure_months": 12,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "18.00",
+          "basis": "bullet",
+          "rate_type": "fixed"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_pct": "0.50",
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            }
+          }
+        ],
+        "auction_on_default": true,
+        "stated": {
+          "net_disbursal_rs": "198820.00",
+          "gst_rs": "180.00",
+          "total_repayable_rs": "236000.00",
+          "total_interest_rs": "36000.00"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: NBFC Base Layer.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: gold loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 200000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 12 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 18.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a bullet (interest-only) structure.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "charges.0.timing": {
+          "quote": "Charge (processing fee): 0.50% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.amount_pct": {
+          "quote": "Charge (processing fee): 0.50% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.tax.rate_pct": {
+          "quote": "GST applicable on processing fee: 18.00%.",
+          "page": 1
+        },
+        "auction_on_default": {
+          "quote": "Collateral gold may be auctioned on default after due notice.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 198820.00",
+          "page": 1
+        },
+        "stated.gst_rs": {
+          "quote": "Printed GST total: Rs 180.00",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 236000.00",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 36000.00",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "charges.0.timing": 1.0,
+        "charges.0.amount_pct": 1.0,
+        "charges.0.tax.rate_pct": 1.0,
+        "auction_on_default": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.gst_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "8211926c9fbc7296b429455faba944c677bee3afe87b16cd99dca06b15131e37": {
+    "fixture": "04_bnpl_zero_cliff",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Pay Later",
+        "lender_category": "nbfc_base",
+        "product_type": "bnpl",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "60000.00",
+        "tenure_months": 12,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "0.00",
+          "basis": "reducing",
+          "rate_type": "fixed",
+          "promo_or_step_clause": true,
+          "reset_clause_text": "Synthetic printed term: 0% for the first 3 months, then 24% on the outstanding balance."
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: NBFC Base Layer.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: buy-now-pay-later (BNPL).",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 60000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 12 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 0.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "rate.promo_or_step_clause": {
+          "quote": "Synthetic printed term: 0% for the first 3 months, then 24% on the outstanding balance.",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "rate.promo_or_step_clause": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "1d789835715c51ce25737e87de64b53852386b929cf3cbb5fed44a4977e6d40b": {
+    "fixture": "05_card_emi_fee",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Card EMI",
+        "lender_category": "card_issuer",
+        "product_type": "card_emi",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "100000.00",
+        "tenure_months": 12,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "13.00",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_pct": "3.00",
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            }
+          }
+        ],
+        "stated": {
+          "net_disbursal_rs": "96460.00",
+          "gst_rs": "540.00",
+          "emi_rs": "8931.73",
+          "total_repayable_rs": "107180.72",
+          "total_interest_rs": "7180.72"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: card issuer.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: credit-card EMI.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 100000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 12 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 13.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "charges.0.timing": {
+          "quote": "Charge (processing fee): 3.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.amount_pct": {
+          "quote": "Charge (processing fee): 3.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.tax.rate_pct": {
+          "quote": "GST applicable on processing fee: 18.00%.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 96460.00",
+          "page": 1
+        },
+        "stated.gst_rs": {
+          "quote": "Printed GST total: Rs 540.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 8931.73",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 107180.72",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 7180.72",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "charges.0.timing": 1.0,
+        "charges.0.amount_pct": 1.0,
+        "charges.0.tax.rate_pct": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.gst_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "fe14be9cb42f9516f2d07cb6a471fe8eed0ca01c22088f84766042e835107a9c": {
+    "fixture": "06_home_loan_baseline",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Bank Home Loan",
+        "lender_category": "commercial_bank",
+        "product_type": "home_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "4000000.00",
+        "tenure_months": 240,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "8.60",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "stated": {
+          "net_disbursal_rs": "4000000.00",
+          "emi_rs": "34966.51",
+          "total_repayable_rs": "8391962.56",
+          "total_interest_rs": "4391962.56"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: commercial bank.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: home loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 4000000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 240 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 8.60% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 4000000.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 34966.51",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 8391962.56",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 4391962.56",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "1109fcc8e5bbfb7873ac45a449df071d620dc3d9ffe2cbeb6b373249dfc632de": {
+    "fixture": "07_prepay_penalty",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Bank Personal Loan",
+        "lender_category": "commercial_bank",
+        "product_type": "personal_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "500000.00",
+        "tenure_months": 36,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "12.00",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "penalties": {
+          "prepayment_charge_pct": "4.00",
+          "prepayment_charge_basis": "amount_prepaid",
+          "prepayment_lockin_months": 0
+        },
+        "stated": {
+          "net_disbursal_rs": "500000.00",
+          "emi_rs": "16607.15",
+          "total_repayable_rs": "597857.63",
+          "total_interest_rs": "97857.63"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: commercial bank.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 500000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 36 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 12.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "penalties.prepayment_charge_pct": {
+          "quote": "Prepayment charge: 4.00% of the amount prepaid.",
+          "page": 1
+        },
+        "penalties.prepayment_charge_basis": {
+          "quote": "Prepayment charge: 4.00% of the amount prepaid.",
+          "page": 1
+        },
+        "penalties.prepayment_lockin_months": {
+          "quote": "Prepayment lock-in period: 0 months.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 500000.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 16607.15",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 597857.63",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 97857.63",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "penalties.prepayment_charge_pct": 1.0,
+        "penalties.prepayment_charge_basis": 1.0,
+        "penalties.prepayment_lockin_months": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "daa7a14da7406703b38d0eaa5aaf8ee73bf134e59ea6c40757d09ba442aab0b1": {
+    "fixture": "08_credit_shield_insurance",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Bank Personal Loan",
+        "lender_category": "commercial_bank",
+        "product_type": "personal_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "300000.00",
+        "tenure_months": 24,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "13.00",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "charges": [
+          {
+            "kind": "insurance",
+            "timing": "financed",
+            "amount_pct": "1.20",
+            "tax": {
+              "status": "not_applicable"
+            },
+            "optional": null,
+            "label_text": "Credit shield"
+          }
+        ],
+        "stated": {
+          "net_disbursal_rs": "300000.00",
+          "emi_rs": "14433.70",
+          "total_repayable_rs": "346408.75",
+          "total_interest_rs": "42808.75"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: commercial bank.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 300000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 24 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 13.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "charges.0.timing": {
+          "quote": "Charge (Credit shield): 1.20% of principal, financed into the loan.",
+          "page": 1
+        },
+        "charges.0.amount_pct": {
+          "quote": "Charge (Credit shield): 1.20% of principal, financed into the loan.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 300000.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 14433.70",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 346408.75",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 42808.75",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "charges.0.timing": 1.0,
+        "charges.0.amount_pct": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "59c4384bc11d5c86c4e990ac314ce8ae86ea340a0069bdb35fac44bfddb41aba": {
+    "fixture": "09_bounce_late_penalty",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Bank Personal Loan",
+        "lender_category": "commercial_bank",
+        "product_type": "personal_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "200000.00",
+        "tenure_months": 24,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "14.00",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "penalties": {
+          "bounce_charge_rs": "750.00",
+          "late_charge_rs": "0.00",
+          "late_charge_pct_per_month": "3.00"
+        },
+        "stated": {
+          "net_disbursal_rs": "200000.00",
+          "emi_rs": "9602.58",
+          "total_repayable_rs": "230461.85",
+          "total_interest_rs": "30461.85"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: commercial bank.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 200000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 24 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 14.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "penalties.bounce_charge_rs": {
+          "quote": "Bounce charge per event: Rs 750.00",
+          "page": 1
+        },
+        "penalties.late_charge_pct_per_month": {
+          "quote": "Late payment charge: 3.00% per month (percentage-only; no separate fixed late fee applies).",
+          "page": 1
+        },
+        "penalties.late_charge_rs": {
+          "quote": "Late payment charge: 3.00% per month (percentage-only; no separate fixed late fee applies).",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 200000.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 9602.58",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 230461.85",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 30461.85",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "penalties.bounce_charge_rs": 1.0,
+        "penalties.late_charge_pct_per_month": 1.0,
+        "penalties.late_charge_rs": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "eea55c4e7b7cd262fbdcee6c4f040a89074a4ee13dcb384e02a1274bdc587471": {
+    "fixture": "10_moratorium_capitalized",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Bank Personal Loan",
+        "lender_category": "commercial_bank",
+        "product_type": "personal_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "800000.00",
+        "tenure_months": 60,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "12.00",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_pct": "1.50",
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            }
+          }
+        ],
+        "moratorium": {
+          "months": 3,
+          "treatment": "capitalize"
+        },
+        "stated": {
+          "net_disbursal_rs": "785840.00",
+          "gst_rs": "2160.00",
+          "total_repayable_rs": "1085351.08",
+          "total_interest_rs": "285351.08"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: commercial bank.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 800000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 60 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 12.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "moratorium.months": {
+          "quote": "Moratorium period: 3 months.",
+          "page": 1
+        },
+        "moratorium.treatment": {
+          "quote": "During the moratorium, interest is added to the balance.",
+          "page": 1
+        },
+        "charges.0.timing": {
+          "quote": "Charge (processing fee): 1.50% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.amount_pct": {
+          "quote": "Charge (processing fee): 1.50% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.tax.rate_pct": {
+          "quote": "GST applicable on processing fee: 18.00%.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 785840.00",
+          "page": 1
+        },
+        "stated.gst_rs": {
+          "quote": "Printed GST total: Rs 2160.00",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 1085351.08",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 285351.08",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "moratorium.months": 1.0,
+        "moratorium.treatment": 1.0,
+        "charges.0.timing": 1.0,
+        "charges.0.amount_pct": 1.0,
+        "charges.0.tax.rate_pct": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.gst_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "10fe14d276a6ae443cfb93a227e280cc31a2b9e40aa99dd38ab10940887de0a1": {
+    "fixture": "11_net_disbursal_mismatch",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Bank Personal Loan",
+        "lender_category": "commercial_bank",
+        "product_type": "personal_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "500000.00",
+        "tenure_months": 36,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "13.00",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_pct": "2.00",
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            }
+          }
+        ],
+        "stated": {
+          "net_disbursal_rs": "490000.00",
+          "gst_rs": "1800.00",
+          "emi_rs": "16846.98",
+          "total_repayable_rs": "606491.07",
+          "total_interest_rs": "106491.07"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: commercial bank.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 500000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 36 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 13.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "charges.0.timing": {
+          "quote": "Charge (processing fee): 2.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.amount_pct": {
+          "quote": "Charge (processing fee): 2.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.tax.rate_pct": {
+          "quote": "GST applicable on processing fee: 18.00%.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 490000.00",
+          "page": 1
+        },
+        "stated.gst_rs": {
+          "quote": "Printed GST total: Rs 1800.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 16846.98",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 606491.07",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 106491.07",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "charges.0.timing": 1.0,
+        "charges.0.amount_pct": 1.0,
+        "charges.0.tax.rate_pct": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.gst_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "063838c8e5df34db5cff961cdd2f5507df928b6fb325d68c23d9ff2c728d2ae6": {
+    "fixture": "12a_lender_reducing_fee",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Lender A",
+        "lender_category": "commercial_bank",
+        "product_type": "personal_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "500000.00",
+        "tenure_months": 36,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "12.00",
+          "basis": "reducing",
+          "rate_type": "fixed"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_pct": "1.00",
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            }
+          }
+        ],
+        "stated": {
+          "net_disbursal_rs": "494100.00",
+          "gst_rs": "900.00",
+          "emi_rs": "16607.15",
+          "total_repayable_rs": "597857.63",
+          "total_interest_rs": "97857.63"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: commercial bank.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 500000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 36 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 12.00% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a reducing balance.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "charges.0.timing": {
+          "quote": "Charge (processing fee): 1.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.amount_pct": {
+          "quote": "Charge (processing fee): 1.00% of principal, deducted upfront from disbursal.",
+          "page": 1
+        },
+        "charges.0.tax.rate_pct": {
+          "quote": "GST applicable on processing fee: 18.00%.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 494100.00",
+          "page": 1
+        },
+        "stated.gst_rs": {
+          "quote": "Printed GST total: Rs 900.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 16607.15",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 597857.63",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 97857.63",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "charges.0.timing": 1.0,
+        "charges.0.amount_pct": 1.0,
+        "charges.0.tax.rate_pct": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.gst_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  },
+  "49f93e29309b0cfde0a40093ebefdb85f4b82d81a88336dd31de54c19bb6640a": {
+    "fixture": "12b_lender_flat_low_headline",
+    "envelope": {
+      "schema_version": "2.9.1",
+      "offer": {
+        "facility_type": "term_loan",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "renewal_status": "not_renewed",
+        "lender_name": "Demo Lender B",
+        "lender_category": "nbfc_base",
+        "product_type": "personal_loan",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "principal_rs": "500000.00",
+        "tenure_months": 36,
+        "sanction_date": "2026-01-10",
+        "first_emi_date": "2026-02-10",
+        "rate": {
+          "headline_pct": "10.50",
+          "basis": "flat",
+          "rate_type": "fixed"
+        },
+        "stated": {
+          "net_disbursal_rs": "500000.00",
+          "emi_rs": "18263.89",
+          "total_repayable_rs": "657499.99",
+          "total_interest_rs": "157499.99"
+        }
+      },
+      "evidence": {
+        "lender_category": {
+          "quote": "Lender category: NBFC Base Layer.",
+          "page": 1
+        },
+        "product_type": {
+          "quote": "Product type: personal loan.",
+          "page": 1
+        },
+        "facility_type": {
+          "quote": "This facility is a term loan.",
+          "page": 1
+        },
+        "borrower_type": {
+          "quote": "The borrower is an individual.",
+          "page": 1
+        },
+        "loan_purpose": {
+          "quote": "The loan purpose is non-business (personal).",
+          "page": 1
+        },
+        "disbursement_mode": {
+          "quote": "The amount is disbursed in one disbursement.",
+          "page": 1
+        },
+        "repayment_frequency": {
+          "quote": "Repayments are monthly instalments.",
+          "page": 1
+        },
+        "renewal_status": {
+          "quote": "The facility is not renewed after sanction.",
+          "page": 1
+        },
+        "principal_rs": {
+          "quote": "Sanctioned loan principal: Rs 500000.00",
+          "page": 1
+        },
+        "tenure_months": {
+          "quote": "Loan tenure: 36 months.",
+          "page": 1
+        },
+        "sanction_date": {
+          "quote": "Sanction date: 2026-01-10",
+          "page": 1
+        },
+        "first_emi_date": {
+          "quote": "First EMI due date: 2026-02-10",
+          "page": 1
+        },
+        "rate.headline_pct": {
+          "quote": "Advertised interest rate: 10.50% p.a.",
+          "page": 1
+        },
+        "rate.basis": {
+          "quote": "Interest is calculated on a flat rate.",
+          "page": 1
+        },
+        "rate.rate_type": {
+          "quote": "The interest rate is fixed.",
+          "page": 1
+        },
+        "stated.net_disbursal_rs": {
+          "quote": "Printed net disbursal: Rs 500000.00",
+          "page": 1
+        },
+        "stated.emi_rs": {
+          "quote": "Printed EMI: Rs 18263.89",
+          "page": 1
+        },
+        "stated.total_repayable_rs": {
+          "quote": "Total Amount to be Paid: Rs 657499.99",
+          "page": 1
+        },
+        "stated.total_interest_rs": {
+          "quote": "Total interest printed: Rs 157499.99",
+          "page": 1
+        }
+      },
+      "model_confidence": {
+        "lender_category": 1.0,
+        "product_type": 1.0,
+        "facility_type": 1.0,
+        "borrower_type": 1.0,
+        "loan_purpose": 1.0,
+        "disbursement_mode": 1.0,
+        "repayment_frequency": 1.0,
+        "renewal_status": 1.0,
+        "principal_rs": 1.0,
+        "tenure_months": 1.0,
+        "sanction_date": 1.0,
+        "first_emi_date": 1.0,
+        "rate.headline_pct": 1.0,
+        "rate.basis": 1.0,
+        "rate.rate_type": 1.0,
+        "stated.net_disbursal_rs": 1.0,
+        "stated.emi_rs": 1.0,
+        "stated.total_repayable_rs": 1.0,
+        "stated.total_interest_rs": 1.0
+      }
+    },
+    "generated_by": "render_fixtures"
+  }
+}

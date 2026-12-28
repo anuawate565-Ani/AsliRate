@@ -1,0 +1,24 @@
+Synthetic sample — Demonstration document only. Not a real lender offer.
+Lender: Demo Gold Finance
+Lender category: NBFC Base Layer.
+Product type: gold loan.
+This facility is a term loan.
+The borrower is an individual.
+The loan purpose is non-business (personal).
+The amount is disbursed in one disbursement.
+Repayments are monthly instalments.
+The facility is not renewed after sanction.
+Sanctioned loan principal: Rs 200000.00
+Loan tenure: 12 months.
+Sanction date: 2026-01-10
+First EMI due date: 2026-02-10
+Advertised interest rate: 18.00% p.a.
+Interest is calculated on a bullet (interest-only) structure.
+The interest rate is fixed.
+Charge (processing fee): 0.50% of principal, deducted upfront from disbursal.
+GST applicable on processing fee: 18.00%.
+Collateral gold may be auctioned on default after due notice.
+Printed net disbursal: Rs 198820.00
+Printed GST total: Rs 180.00
+Total Amount to be Paid: Rs 236000.00
+Total interest printed: Rs 36000.00

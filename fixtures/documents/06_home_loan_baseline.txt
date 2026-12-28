@@ -1,0 +1,21 @@
+Synthetic sample — Demonstration document only. Not a real lender offer.
+Lender: Demo Bank Home Loan
+Lender category: commercial bank.
+Product type: home loan.
+This facility is a term loan.
+The borrower is an individual.
+The loan purpose is non-business (personal).
+The amount is disbursed in one disbursement.
+Repayments are monthly instalments.
+The facility is not renewed after sanction.
+Sanctioned loan principal: Rs 4000000.00
+Loan tenure: 240 months.
+Sanction date: 2026-01-10
+First EMI due date: 2026-02-10
+Advertised interest rate: 8.60% p.a.
+Interest is calculated on a reducing balance.
+The interest rate is fixed.
+Printed net disbursal: Rs 4000000.00
+Printed EMI: Rs 34966.51
+Total Amount to be Paid: Rs 8391962.56
+Total interest printed: Rs 4391962.56

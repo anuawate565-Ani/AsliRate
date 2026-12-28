@@ -1,0 +1,23 @@
+{
+  "offer_id": "04_bnpl_zero_cliff",
+  "facility_type": "term_loan",
+  "disbursement_mode": "single",
+  "repayment_frequency": "monthly",
+  "renewal_status": "not_renewed",
+  "lender_name": "Demo Pay Later",
+  "lender_category": "nbfc_base",
+  "product_type": "bnpl",
+  "borrower_type": "individual",
+  "loan_purpose": "non_business",
+  "principal_rs": "60000.00",
+  "tenure_months": 12,
+  "sanction_date": "2026-01-10",
+  "first_emi_date": "2026-02-10",
+  "rate": {
+    "headline_pct": "0.00",
+    "basis": "reducing",
+    "rate_type": "fixed",
+    "promo_or_step_clause": true,
+    "reset_clause_text": "Synthetic printed term: 0% for the first 3 months, then 24% on the outstanding balance."
+  }
+}
