@@ -79,12 +79,24 @@ def test_oracle_does_not_import_asli_rate() -> None:
             assert not mod.startswith("asli_rate")
 
 
+def _canonical_sha256(data: bytes) -> str:
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def test_expected_json_oracle_hash_matches() -> None:
     expected = json.loads(EXPECTED_PATH.read_text(encoding="utf-8"))
-    actual_sha = hashlib.sha256(REFERENCE_PATH.read_bytes()).hexdigest()
+    actual_sha = _canonical_sha256(REFERENCE_PATH.read_bytes())
     assert expected["oracle_sha256"] == actual_sha, (
         "Oracle changed. Regenerate deliberately, review the diff, then update the hash."
     )
+
+
+def test_canonical_sha256_normalizes_crlf_and_lf() -> None:
+    lf_bytes = b"line 1\nline 2\nline 3\n"
+    crlf_bytes = b"line 1\r\nline 2\r\nline 3\r\n"
+    assert _canonical_sha256(crlf_bytes) == _canonical_sha256(lf_bytes)
+    assert _canonical_sha256(b"line 1\nline 2\nline 3!\n") != _canonical_sha256(lf_bytes)
+    assert _canonical_sha256(b"line 1\rline 2\n") != _canonical_sha256(b"line 1\nline 2\n")
 
 
 def test_analysis_is_deterministic_byte_identical() -> None:

@@ -366,8 +366,8 @@ def manual_entry(request: Request, body: ManualEntryRequest) -> AnalyzeResponse:
 @app.post("/api/compare", response_model=Comparison)
 def compare_offers(body: CompareRequest) -> Comparison:
     if body.fixture_ids is not None:
-        a = service.load_fixture_offer(body.fixture_ids[0])
-        b = service.load_fixture_offer(body.fixture_ids[1])
+        a = service.load_fixture_offer_with_overrides(body.fixture_ids[0])
+        b = service.load_fixture_offer_with_overrides(body.fixture_ids[1])
     else:
         assert body.offers is not None
         a, b = body.offers[0], body.offers[1]

@@ -1,0 +1,734 @@
+{
+  "export_meta": {
+    "offer_name": "Demo NBFC Flat Plus",
+    "synthetic_sample": true,
+    "status": "ok",
+    "reason_code": null,
+    "engine_version": "2.9.1",
+    "apr_convention": "asli_rate_nominal_monthly_irr_x12_v2",
+    "exported_at_utc": "2026-12-28T02:56:27.218117+00:00",
+    "disclaimer": "Synthetic demonstration result — not a real lender offer. Estimate from the provided terms only. Not financial advice, a Key Facts Statement, lender APR, regulatory certification, or legal opinion."
+  },
+  "response": {
+    "status": "ok",
+    "reason_code": null,
+    "reconciliation": {
+      "status": "pass",
+      "issues": [],
+      "draft": {
+        "offer_id": "02_nbfc_flat_insured",
+        "lender_name": "Demo NBFC Flat Plus",
+        "lender_category": "nbfc_base",
+        "product_type": "nbfc_personal",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "facility_type": "term_loan",
+        "principal_rs": "500000.00",
+        "tenure_months": 24,
+        "sanction_date": "2026-01-10",
+        "disbursement_date": null,
+        "renewal_date": null,
+        "renewal_status": "not_renewed",
+        "first_emi_date": "2026-02-10",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "rate": {
+          "headline_pct": "12.00",
+          "basis": "flat",
+          "rate_type": "fixed",
+          "reset_clause_text": null,
+          "promo_or_step_clause": false,
+          "prepay_rate_status_at_event": "unknown"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_rs": null,
+            "amount_pct": "2.00",
+            "recurrence_interval_months": null,
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            },
+            "is_third_party": false,
+            "optional": null,
+            "label_text": null
+          },
+          {
+            "kind": "insurance",
+            "timing": "financed",
+            "amount_rs": "12000.00",
+            "amount_pct": null,
+            "recurrence_interval_months": null,
+            "tax": {
+              "status": "not_applicable",
+              "rate_pct": null
+            },
+            "is_third_party": false,
+            "optional": null,
+            "label_text": "Insurance premium"
+          }
+        ],
+        "moratorium": {
+          "months": 0,
+          "treatment": "unknown"
+        },
+        "penalties": {
+          "bounce_charge_rs": null,
+          "late_charge_rs": null,
+          "late_charge_pct_per_month": null,
+          "prepayment_charge_pct": null,
+          "prepayment_charge_amount_rs": null,
+          "prepayment_charge_basis": "unknown",
+          "prepayment_lockin_months": null
+        },
+        "auction_on_default": null,
+        "stated": {
+          "emi_rs": null,
+          "total_interest_rs": null,
+          "total_repayable_rs": null,
+          "net_disbursal_rs": null,
+          "gst_rs": null,
+          "apr_pct": "18.00"
+        },
+        "stress": {
+          "bounces": 0,
+          "late_months": 0,
+          "prepay_month": null,
+          "prepay_amount_rs": null,
+          "prepay_initiator": "unknown"
+        },
+        "source": {
+          "kind": "fixture",
+          "text_sha256": "b79df5d0e7493ea1380b4a41c0904645fd7a3913b243742c26d08602d512885f"
+        }
+      },
+      "offer": {
+        "offer_id": "02_nbfc_flat_insured",
+        "lender_name": "Demo NBFC Flat Plus",
+        "lender_category": "nbfc_base",
+        "product_type": "nbfc_personal",
+        "borrower_type": "individual",
+        "loan_purpose": "non_business",
+        "facility_type": "term_loan",
+        "principal_rs": "500000.00",
+        "tenure_months": 24,
+        "sanction_date": "2026-01-10",
+        "disbursement_date": null,
+        "renewal_date": null,
+        "renewal_status": "not_renewed",
+        "first_emi_date": "2026-02-10",
+        "disbursement_mode": "single",
+        "repayment_frequency": "monthly",
+        "rate": {
+          "headline_pct": "12.00",
+          "basis": "flat",
+          "rate_type": "fixed",
+          "reset_clause_text": null,
+          "promo_or_step_clause": false,
+          "prepay_rate_status_at_event": "unknown"
+        },
+        "charges": [
+          {
+            "kind": "processing_fee",
+            "timing": "upfront_deducted",
+            "amount_rs": null,
+            "amount_pct": "2.00",
+            "recurrence_interval_months": null,
+            "tax": {
+              "status": "rate_stated",
+              "rate_pct": "18.00"
+            },
+            "is_third_party": false,
+            "optional": null,
+            "label_text": null
+          },
+          {
+            "kind": "insurance",
+            "timing": "financed",
+            "amount_rs": "12000.00",
+            "amount_pct": null,
+            "recurrence_interval_months": null,
+            "tax": {
+              "status": "not_applicable",
+              "rate_pct": null
+            },
+            "is_third_party": false,
+            "optional": null,
+            "label_text": "Insurance premium"
+          }
+        ],
+        "moratorium": {
+          "months": 0,
+          "treatment": "unknown"
+        },
+        "penalties": {
+          "bounce_charge_rs": null,
+          "late_charge_rs": null,
+          "late_charge_pct_per_month": null,
+          "prepayment_charge_pct": null,
+          "prepayment_charge_amount_rs": null,
+          "prepayment_charge_basis": "unknown",
+          "prepayment_lockin_months": null
+        },
+        "auction_on_default": null,
+        "stated": {
+          "emi_rs": null,
+          "total_interest_rs": null,
+          "total_repayable_rs": null,
+          "net_disbursal_rs": null,
+          "gst_rs": null,
+          "apr_pct": "18.00"
+        },
+        "stress": {
+          "bounces": 0,
+          "late_months": 0,
+          "prepay_month": null,
+          "prepay_amount_rs": null,
+          "prepay_initiator": "unknown"
+        },
+        "source": {
+          "kind": "fixture",
+          "text_sha256": "b79df5d0e7493ea1380b4a41c0904645fd7a3913b243742c26d08602d512885f"
+        }
+      }
+    },
+    "analysis": {
+      "offer_id": "02_nbfc_flat_insured",
+      "engine_version": "2.9.1",
+      "apr_convention": "asli_rate_nominal_monthly_irr_x12_v2",
+      "t0_date": "2026-01-10",
+      "t0_date_source": "sanction_date_fallback",
+      "advertised_rate_pct": "12.00",
+      "asli_rate_apr_estimate_pct": "26.6154",
+      "apr_estimate_note": "nominal_monthly_irr_x12_estimate",
+      "clean_loan_rate_reference_pct": "12.0000",
+      "effective_annual_pct": "30.1146",
+      "asli_rate_apr_estimate_without_moratorium_pct": null,
+      "principal_rs": "500000.00",
+      "net_disbursal_rs": "488200.00",
+      "total_repayable_rs": "634879.99",
+      "interest_rs": "122879.99",
+      "upfront_charges_rs": "11800.00",
+      "financed_charges_rs": "12000.00",
+      "gst_rs": "1800.00",
+      "insurance_rs": "12000.00",
+      "all_in_cost_rs": "146679.99",
+      "cost_advertised_rs": "64881.68",
+      "cost_structure_rs": "120000.03",
+      "structure_effect_rs": "55118.35",
+      "addon_effect_rs": "26679.96",
+      "extra_cost_vs_advertised_rs": "81798.31",
+      "scenario_cost_rs": null,
+      "scenario_apr_pct": null,
+      "scenario_status": "not_requested",
+      "scenario_apr_reason": null,
+      "scenario_missing_inputs": [],
+      "prepay_regime": "POLICY_FIXED",
+      "prepay_simulator_status": "not_requested",
+      "prepay_simulator_reason": null,
+      "prepay_breakeven_month": null,
+      "prepay_net_saving_rs": null,
+      "verdict": "RED",
+      "flags": [
+        {
+          "code": "BUNDLED_INSURANCE",
+          "severity": "red",
+          "rupee_impact_rs": "14879.96",
+          "apr_impact_pp": "2.5265",
+          "params": {
+            "count": "1",
+            "amount_rs": "₹12,000.00",
+            "optional_status": "not_stated"
+          }
+        },
+        {
+          "code": "FLAT_RATE_QUOTE",
+          "severity": "red",
+          "rupee_impact_rs": "55118.35",
+          "apr_impact_pp": null,
+          "params": {
+            "flat_pct": "12.00%",
+            "equivalent_reducing_pct": "21.5712%"
+          }
+        },
+        {
+          "code": "GST_ON_FEE",
+          "severity": "info",
+          "rupee_impact_rs": "1800.00",
+          "apr_impact_pp": null,
+          "params": {
+            "tax_rs": "₹1,800.00"
+          }
+        },
+        {
+          "code": "PREPAYMENT_TERM_NOT_STATED",
+          "severity": "info",
+          "rupee_impact_rs": null,
+          "apr_impact_pp": null,
+          "params": {}
+        },
+        {
+          "code": "PROCESSING_FEE",
+          "severity": "amber",
+          "rupee_impact_rs": "11800.00",
+          "apr_impact_pp": "2.5441",
+          "params": {
+            "count": "1",
+            "share_pct": "2.00%"
+          }
+        },
+        {
+          "code": "STATED_APR_DIFFERS",
+          "severity": "info",
+          "rupee_impact_rs": null,
+          "apr_impact_pp": "8.6154",
+          "params": {
+            "stated_pct": "18.00%",
+            "estimate_pct": "26.62%",
+            "absolute_gap_pp": "8.62%"
+          }
+        },
+        {
+          "code": "UPFRONT_DEDUCTION",
+          "severity": "amber",
+          "rupee_impact_rs": "11800.00",
+          "apr_impact_pp": null,
+          "params": {
+            "share_pct": "2.36%"
+          }
+        }
+      ],
+      "schedule": [
+        {
+          "month": 0,
+          "due_date": null,
+          "opening_rs": "512000.00",
+          "interest_rs": "0.00",
+          "principal_rs": "0.00",
+          "pay_rs": "0.00",
+          "event_rs": "0.00",
+          "closing_rs": "512000.00"
+        },
+        {
+          "month": 1,
+          "due_date": "2026-02-10",
+          "opening_rs": "512000.00",
+          "interest_rs": "9203.73",
+          "principal_rs": "17249.60",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "494750.40"
+        },
+        {
+          "month": 2,
+          "due_date": "2026-03-10",
+          "opening_rs": "494750.40",
+          "interest_rs": "8893.65",
+          "principal_rs": "17559.68",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "477190.72"
+        },
+        {
+          "month": 3,
+          "due_date": "2026-04-10",
+          "opening_rs": "477190.72",
+          "interest_rs": "8578.00",
+          "principal_rs": "17875.33",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "459315.39"
+        },
+        {
+          "month": 4,
+          "due_date": "2026-05-10",
+          "opening_rs": "459315.39",
+          "interest_rs": "8256.67",
+          "principal_rs": "18196.66",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "441118.73"
+        },
+        {
+          "month": 5,
+          "due_date": "2026-06-10",
+          "opening_rs": "441118.73",
+          "interest_rs": "7929.57",
+          "principal_rs": "18523.76",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "422594.97"
+        },
+        {
+          "month": 6,
+          "due_date": "2026-07-10",
+          "opening_rs": "422594.97",
+          "interest_rs": "7596.58",
+          "principal_rs": "18856.75",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "403738.22"
+        },
+        {
+          "month": 7,
+          "due_date": "2026-08-10",
+          "opening_rs": "403738.22",
+          "interest_rs": "7257.61",
+          "principal_rs": "19195.72",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "384542.50"
+        },
+        {
+          "month": 8,
+          "due_date": "2026-09-10",
+          "opening_rs": "384542.50",
+          "interest_rs": "6912.55",
+          "principal_rs": "19540.78",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "365001.72"
+        },
+        {
+          "month": 9,
+          "due_date": "2026-10-10",
+          "opening_rs": "365001.72",
+          "interest_rs": "6561.28",
+          "principal_rs": "19892.05",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "345109.67"
+        },
+        {
+          "month": 10,
+          "due_date": "2026-11-10",
+          "opening_rs": "345109.67",
+          "interest_rs": "6203.70",
+          "principal_rs": "20249.63",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "324860.04"
+        },
+        {
+          "month": 11,
+          "due_date": "2026-12-10",
+          "opening_rs": "324860.04",
+          "interest_rs": "5839.70",
+          "principal_rs": "20613.63",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "304246.41"
+        },
+        {
+          "month": 12,
+          "due_date": "2027-01-10",
+          "opening_rs": "304246.41",
+          "interest_rs": "5469.14",
+          "principal_rs": "20984.19",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "283262.22"
+        },
+        {
+          "month": 13,
+          "due_date": "2027-02-10",
+          "opening_rs": "283262.22",
+          "interest_rs": "5091.93",
+          "principal_rs": "21361.40",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "261900.82"
+        },
+        {
+          "month": 14,
+          "due_date": "2027-03-10",
+          "opening_rs": "261900.82",
+          "interest_rs": "4707.94",
+          "principal_rs": "21745.39",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "240155.43"
+        },
+        {
+          "month": 15,
+          "due_date": "2027-04-10",
+          "opening_rs": "240155.43",
+          "interest_rs": "4317.04",
+          "principal_rs": "22136.29",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "218019.14"
+        },
+        {
+          "month": 16,
+          "due_date": "2027-05-10",
+          "opening_rs": "218019.14",
+          "interest_rs": "3919.12",
+          "principal_rs": "22534.21",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "195484.93"
+        },
+        {
+          "month": 17,
+          "due_date": "2027-06-10",
+          "opening_rs": "195484.93",
+          "interest_rs": "3514.04",
+          "principal_rs": "22939.29",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "172545.64"
+        },
+        {
+          "month": 18,
+          "due_date": "2027-07-10",
+          "opening_rs": "172545.64",
+          "interest_rs": "3101.69",
+          "principal_rs": "23351.64",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "149194.00"
+        },
+        {
+          "month": 19,
+          "due_date": "2027-08-10",
+          "opening_rs": "149194.00",
+          "interest_rs": "2681.92",
+          "principal_rs": "23771.41",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "125422.59"
+        },
+        {
+          "month": 20,
+          "due_date": "2027-09-10",
+          "opening_rs": "125422.59",
+          "interest_rs": "2254.60",
+          "principal_rs": "24198.73",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "101223.86"
+        },
+        {
+          "month": 21,
+          "due_date": "2027-10-10",
+          "opening_rs": "101223.86",
+          "interest_rs": "1819.60",
+          "principal_rs": "24633.73",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "76590.13"
+        },
+        {
+          "month": 22,
+          "due_date": "2027-11-10",
+          "opening_rs": "76590.13",
+          "interest_rs": "1376.79",
+          "principal_rs": "25076.54",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "51513.59"
+        },
+        {
+          "month": 23,
+          "due_date": "2027-12-10",
+          "opening_rs": "51513.59",
+          "interest_rs": "926.01",
+          "principal_rs": "25527.32",
+          "pay_rs": "26453.33",
+          "event_rs": "0.00",
+          "closing_rs": "25986.27"
+        },
+        {
+          "month": 24,
+          "due_date": "2028-01-10",
+          "opening_rs": "25986.27",
+          "interest_rs": "467.13",
+          "principal_rs": "25986.27",
+          "pay_rs": "26453.40",
+          "event_rs": "0.00",
+          "closing_rs": "0.00"
+        }
+      ],
+      "cost_curve": [
+        {
+          "month": 0,
+          "due_date": null,
+          "cum_advertised_rs": "-500000.00",
+          "cum_structure_rs": "-500000.00",
+          "cum_credit_rs": "-488200.00"
+        },
+        {
+          "month": 1,
+          "due_date": "2026-02-10",
+          "cum_advertised_rs": "-476463.26",
+          "cum_structure_rs": "-474166.67",
+          "cum_credit_rs": "-461746.67"
+        },
+        {
+          "month": 2,
+          "due_date": "2026-03-10",
+          "cum_advertised_rs": "-452926.52",
+          "cum_structure_rs": "-448333.34",
+          "cum_credit_rs": "-435293.34"
+        },
+        {
+          "month": 3,
+          "due_date": "2026-04-10",
+          "cum_advertised_rs": "-429389.78",
+          "cum_structure_rs": "-422500.01",
+          "cum_credit_rs": "-408840.01"
+        },
+        {
+          "month": 4,
+          "due_date": "2026-05-10",
+          "cum_advertised_rs": "-405853.04",
+          "cum_structure_rs": "-396666.68",
+          "cum_credit_rs": "-382386.68"
+        },
+        {
+          "month": 5,
+          "due_date": "2026-06-10",
+          "cum_advertised_rs": "-382316.30",
+          "cum_structure_rs": "-370833.35",
+          "cum_credit_rs": "-355933.35"
+        },
+        {
+          "month": 6,
+          "due_date": "2026-07-10",
+          "cum_advertised_rs": "-358779.56",
+          "cum_structure_rs": "-345000.02",
+          "cum_credit_rs": "-329480.02"
+        },
+        {
+          "month": 7,
+          "due_date": "2026-08-10",
+          "cum_advertised_rs": "-335242.82",
+          "cum_structure_rs": "-319166.69",
+          "cum_credit_rs": "-303026.69"
+        },
+        {
+          "month": 8,
+          "due_date": "2026-09-10",
+          "cum_advertised_rs": "-311706.08",
+          "cum_structure_rs": "-293333.36",
+          "cum_credit_rs": "-276573.36"
+        },
+        {
+          "month": 9,
+          "due_date": "2026-10-10",
+          "cum_advertised_rs": "-288169.34",
+          "cum_structure_rs": "-267500.03",
+          "cum_credit_rs": "-250120.03"
+        },
+        {
+          "month": 10,
+          "due_date": "2026-11-10",
+          "cum_advertised_rs": "-264632.60",
+          "cum_structure_rs": "-241666.70",
+          "cum_credit_rs": "-223666.70"
+        },
+        {
+          "month": 11,
+          "due_date": "2026-12-10",
+          "cum_advertised_rs": "-241095.86",
+          "cum_structure_rs": "-215833.37",
+          "cum_credit_rs": "-197213.37"
+        },
+        {
+          "month": 12,
+          "due_date": "2027-01-10",
+          "cum_advertised_rs": "-217559.12",
+          "cum_structure_rs": "-190000.04",
+          "cum_credit_rs": "-170760.04"
+        },
+        {
+          "month": 13,
+          "due_date": "2027-02-10",
+          "cum_advertised_rs": "-194022.38",
+          "cum_structure_rs": "-164166.71",
+          "cum_credit_rs": "-144306.71"
+        },
+        {
+          "month": 14,
+          "due_date": "2027-03-10",
+          "cum_advertised_rs": "-170485.64",
+          "cum_structure_rs": "-138333.38",
+          "cum_credit_rs": "-117853.38"
+        },
+        {
+          "month": 15,
+          "due_date": "2027-04-10",
+          "cum_advertised_rs": "-146948.90",
+          "cum_structure_rs": "-112500.05",
+          "cum_credit_rs": "-91400.05"
+        },
+        {
+          "month": 16,
+          "due_date": "2027-05-10",
+          "cum_advertised_rs": "-123412.16",
+          "cum_structure_rs": "-86666.72",
+          "cum_credit_rs": "-64946.72"
+        },
+        {
+          "month": 17,
+          "due_date": "2027-06-10",
+          "cum_advertised_rs": "-99875.42",
+          "cum_structure_rs": "-60833.39",
+          "cum_credit_rs": "-38493.39"
+        },
+        {
+          "month": 18,
+          "due_date": "2027-07-10",
+          "cum_advertised_rs": "-76338.68",
+          "cum_structure_rs": "-35000.06",
+          "cum_credit_rs": "-12040.06"
+        },
+        {
+          "month": 19,
+          "due_date": "2027-08-10",
+          "cum_advertised_rs": "-52801.94",
+          "cum_structure_rs": "-9166.73",
+          "cum_credit_rs": "14413.27"
+        },
+        {
+          "month": 20,
+          "due_date": "2027-09-10",
+          "cum_advertised_rs": "-29265.20",
+          "cum_structure_rs": "16666.60",
+          "cum_credit_rs": "40866.60"
+        },
+        {
+          "month": 21,
+          "due_date": "2027-10-10",
+          "cum_advertised_rs": "-5728.46",
+          "cum_structure_rs": "42499.93",
+          "cum_credit_rs": "67319.93"
+        },
+        {
+          "month": 22,
+          "due_date": "2027-11-10",
+          "cum_advertised_rs": "17808.28",
+          "cum_structure_rs": "68333.26",
+          "cum_credit_rs": "93773.26"
+        },
+        {
+          "month": 23,
+          "due_date": "2027-12-10",
+          "cum_advertised_rs": "41345.02",
+          "cum_structure_rs": "94166.59",
+          "cum_credit_rs": "120226.59"
+        },
+        {
+          "month": 24,
+          "due_date": "2028-01-10",
+          "cum_advertised_rs": "64881.68",
+          "cum_structure_rs": "120000.03",
+          "cum_credit_rs": "146679.99"
+        }
+      ]
+    }
+  }
+}
