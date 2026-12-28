@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" role="img" aria-label="AsliRate Understand Compare Decide">
+  <defs>
+    <linearGradient id="asliLockupDarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#asliLockupDarkGrad)"/>
+  <path fill="#FFFFFF" d="M32 12 C21.5 12 14.5 20.8 14.5 33.2 L14.5 50 L22 50 L22 34.4 C22 26 25.8 20.5 32 20.5 C38.2 20.5 42 26 42 34.4 L42 50 L49.5 50 L49.5 33.2 C49.5 20.8 42.5 12 32 12 Z"/>
+  <g fill="#FFFFFF">
+    <rect x="25.5" y="27.5" width="13" height="2.7" rx="1.1"/>
+    <rect x="25.5" y="32.8" width="13" height="2.4" rx="1.1"/>
+    <path d="M26.8 27.5 h5.3 c3 0 5 1.7 5 4.4 c0 2.7 -2 4.5 -5.1 4.5 h-2 l6.3 7.8 h-3.5 l-6.2 -7.6 v-2.2 h5 c1.6 0 2.7 -0.8 2.7 -2.4 c0 -1.5 -1.1 -2.2 -2.7 -2.2 h-4.7 z"/>
+  </g>
+  <text x="74" y="36" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.6" fill="#F8FAFC">Asli<tspan fill="#C4B5FD">Rate</tspan></text>
+  <text x="75" y="51" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10.5" font-weight="500" letter-spacing="0.4" fill="#94A3B8">Understand &#8226; Compare &#8226; Decide</text>
+</svg>

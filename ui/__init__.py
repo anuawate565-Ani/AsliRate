@@ -1,0 +1,1 @@
+"""AsliRate Streamlit UI package."""

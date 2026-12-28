@@ -1,0 +1,28 @@
+Synthetic sample — Demonstration document only. Not a real lender offer.
+Lender: Demo NBFC Flat Plus
+Lender category: NBFC Base Layer.
+Product type: NBFC personal loan.
+This facility is a term loan.
+The borrower is an individual.
+The loan purpose is non-business (personal).
+The amount is disbursed in one disbursement.
+Repayments are monthly instalments.
+The facility is not renewed after sanction.
+Sanctioned loan principal: Rs 500000.00
+Loan tenure: 24 months.
+Sanction date: 2026-01-10
+First EMI due date: 2026-02-10
+Advertised interest rate: 12.00% p.a.
+Interest is calculated on a flat rate.
+The interest rate is fixed.
+Charge (processing fee): 2.00% of principal, deducted upfront from disbursal.
+GST applicable on processing fee: 18.00%.
+Charge (Insurance premium): Rs 12000.00, financed into the loan.
+No tax applies to Insurance premium.
+The document does not state whether this insurance is optional or mandatory.
+Printed net disbursal: Rs 488200.00
+Printed GST total: Rs 1800.00
+Printed EMI: Rs 26453.33
+Total Amount to be Paid: Rs 634879.99
+Total interest printed: Rs 122879.99
+Printed APR: 18.00%
