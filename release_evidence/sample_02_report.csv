@@ -1,0 +1,67 @@
+﻿Section,Field,Value,NumericValue,Notes
+Meta,Offer Name,Demo NBFC Flat Plus,,Synthetic sample
+Meta,Synthetic Data,Yes,,
+Meta,Status,ok,,
+Meta,Engine Version,2.9.1,,
+Meta,APR Convention,asli_rate_nominal_monthly_irr_x12_v2,,Nominal 12 x monthly IRR; distinct from effective annual rate
+Meta,Exported At (UTC),2026-12-28T02:56:27.216920+00:00,,
+Meta,Disclaimer,"Synthetic demonstration result — not a real lender offer. Estimate from the provided terms only. Not financial advice, a Key Facts Statement, lender APR, regulatory certification, or legal opinion.",,
+Input,Lender,Demo NBFC Flat Plus,,nbfc_base
+Input,Product Type,nbfc_personal,,
+Input,Rate Basis,flat,,fixed
+Input,Stated Rate (%),12.00,12.00,Annual quoted rate
+Input,Principal (INR),"₹5,00,000.00",500000.00,
+Input,Tenure (months),24,24,
+Input,Sanction Date,2026-01-10,,
+Input,First EMI Date,2026-02-10,,
+Charge,Charge 1: processing_fee,upfront_deducted | tax=rate_stated,10000.00,
+Charge,Charge 2: insurance,financed | tax=not_applicable,12000.00,Insurance premium
+Result,Verdict,RED,,Educational heuristic
+Result,Principal (INR),"₹5,00,000.00",500000.00,
+Result,Net Disbursal (INR),"₹4,88,200.00",488200.00,
+Result,Total Repayable (INR),"₹6,34,879.99",634879.99,
+Result,Total Interest (INR),"₹1,22,879.99",122879.99,
+Result,Upfront Charges (INR),"₹11,800.00",11800.00,
+Result,Financed Charges (INR),"₹12,000.00",12000.00,
+Result,Disclosed GST (INR),"₹1,800.00",1800.00,
+Result,Insurance (INR),"₹12,000.00",12000.00,
+Result,All-in Cost (INR),"₹1,46,679.99",146679.99,
+Result,AsliRate APR Estimate (% nominal 12x monthly IRR),26.62%,26.6154,nominal_monthly_irr_x12_estimate
+Result,Effective Annual Rate (% (1+r)^12-1),30.11%,30.1146,Separate diagnostic
+Result,Clean Loan Reference Rate (%),12.00%,12.0000,
+Result,Structure Effect (INR),"₹55,118.35",55118.35,
+Result,Add-on Effect (INR),"₹26,679.96",26679.96,
+Result,Extra Cost vs Advertised (INR),"₹81,798.31",81798.31,
+Flag,BUNDLED_INSURANCE,"red: Financed insurance (1 charge(s), ₹12,000.00 before tax; optionality: not_stated) is added to the loan balance and earns interest over the tenure.",14879.96,apr_impact_pp=2.5265
+Flag,FLAT_RATE_QUOTE,red: Quoted as a 12.00% flat rate. On a reducing-balance basis that is equivalent to 21.5712% nominal p.a. before fees.,55118.35,
+Flag,GST_ON_FEE,"info: Disclosed tax (GST) on stated charges totals ₹1,800.00.",1800.00,
+Flag,PREPAYMENT_TERM_NOT_STATED,info: No prepayment charge or zero-charge term is stated in the document.,,
+Flag,PROCESSING_FEE,amber: Processing fees (1 charge(s)) total 2.00% of sanctioned principal before tax.,11800.00,apr_impact_pp=2.5441
+Flag,STATED_APR_DIFFERS,info: The printed APR (18.00%) is not reproducible from the disclosed terms under AsliRate's nominal 12 x monthly IRR estimate (26.62%; gap 8.62%). A difference may reflect unmodelled charges or a different annualisation/day-count convention (such as compound effective annual (1 + r)^12 - 1 vs nominal 12 x monthly IRR). Request the lender's KFS computation sheet.,,apr_impact_pp=8.6154
+Flag,UPFRONT_DEDUCTION,amber: Upfront deductions total 2.36% of sanctioned principal (including disclosed tax).,11800.00,
+Schedule,Month,Due Date | Opening | Interest | Principal | Closing,PaymentRs,EventRs
+Schedule,0, | open=512000.00 | int=0.00 | prin=0.00 | close=512000.00,0.00,0.00
+Schedule,1,2026-02-10 | open=512000.00 | int=9203.73 | prin=17249.60 | close=494750.40,26453.33,0.00
+Schedule,2,2026-03-10 | open=494750.40 | int=8893.65 | prin=17559.68 | close=477190.72,26453.33,0.00
+Schedule,3,2026-04-10 | open=477190.72 | int=8578.00 | prin=17875.33 | close=459315.39,26453.33,0.00
+Schedule,4,2026-05-10 | open=459315.39 | int=8256.67 | prin=18196.66 | close=441118.73,26453.33,0.00
+Schedule,5,2026-06-10 | open=441118.73 | int=7929.57 | prin=18523.76 | close=422594.97,26453.33,0.00
+Schedule,6,2026-07-10 | open=422594.97 | int=7596.58 | prin=18856.75 | close=403738.22,26453.33,0.00
+Schedule,7,2026-08-10 | open=403738.22 | int=7257.61 | prin=19195.72 | close=384542.50,26453.33,0.00
+Schedule,8,2026-09-10 | open=384542.50 | int=6912.55 | prin=19540.78 | close=365001.72,26453.33,0.00
+Schedule,9,2026-10-10 | open=365001.72 | int=6561.28 | prin=19892.05 | close=345109.67,26453.33,0.00
+Schedule,10,2026-11-10 | open=345109.67 | int=6203.70 | prin=20249.63 | close=324860.04,26453.33,0.00
+Schedule,11,2026-12-10 | open=324860.04 | int=5839.70 | prin=20613.63 | close=304246.41,26453.33,0.00
+Schedule,12,2027-01-10 | open=304246.41 | int=5469.14 | prin=20984.19 | close=283262.22,26453.33,0.00
+Schedule,13,2027-02-10 | open=283262.22 | int=5091.93 | prin=21361.40 | close=261900.82,26453.33,0.00
+Schedule,14,2027-03-10 | open=261900.82 | int=4707.94 | prin=21745.39 | close=240155.43,26453.33,0.00
+Schedule,15,2027-04-10 | open=240155.43 | int=4317.04 | prin=22136.29 | close=218019.14,26453.33,0.00
+Schedule,16,2027-05-10 | open=218019.14 | int=3919.12 | prin=22534.21 | close=195484.93,26453.33,0.00
+Schedule,17,2027-06-10 | open=195484.93 | int=3514.04 | prin=22939.29 | close=172545.64,26453.33,0.00
+Schedule,18,2027-07-10 | open=172545.64 | int=3101.69 | prin=23351.64 | close=149194.00,26453.33,0.00
+Schedule,19,2027-08-10 | open=149194.00 | int=2681.92 | prin=23771.41 | close=125422.59,26453.33,0.00
+Schedule,20,2027-09-10 | open=125422.59 | int=2254.60 | prin=24198.73 | close=101223.86,26453.33,0.00
+Schedule,21,2027-10-10 | open=101223.86 | int=1819.60 | prin=24633.73 | close=76590.13,26453.33,0.00
+Schedule,22,2027-11-10 | open=76590.13 | int=1376.79 | prin=25076.54 | close=51513.59,26453.33,0.00
+Schedule,23,2027-12-10 | open=51513.59 | int=926.01 | prin=25527.32 | close=25986.27,26453.33,0.00
+Schedule,24,2028-01-10 | open=25986.27 | int=467.13 | prin=25986.27 | close=0.00,26453.40,0.00

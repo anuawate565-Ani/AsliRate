@@ -1,0 +1,117 @@
+{
+  "api_health": {
+    "status": "ok",
+    "engine_version": "2.9.1",
+    "apr_convention": "asli_rate_nominal_monthly_irr_x12_v2",
+    "mode": "offline",
+    "gemini_key_present": false
+  },
+  "fixtures_count": 13,
+  "compare_12_outcome": "WINNER",
+  "compare_12_saving_rs": "53742.36",
+  "ui_health": "ok",
+  "agent_api_status": "ready",
+  "browser": {
+    "screenshots": [
+      "release_evidence\\screenshots\\01_login_light_1366.png",
+      "release_evidence\\screenshots\\02_login_dark_1366.png",
+      "release_evidence\\screenshots\\03_login_light_390.png",
+      "release_evidence\\screenshots\\04_analyze_empty_light_1366.png",
+      "release_evidence\\screenshots\\05_analyze_demo02_light_1366.png",
+      "release_evidence\\screenshots\\06_analyze_demo02_dark_1366.png",
+      "release_evidence\\screenshots\\07_analyze_demo02_dark_1920.png",
+      "release_evidence\\screenshots\\08_analyze_demo02_dark_1024.png",
+      "release_evidence\\screenshots\\09_analyze_demo02_light_768.png",
+      "release_evidence\\screenshots\\10_analyze_demo02_light_390.png",
+      "release_evidence\\screenshots\\11_analyze_demo02_light_360.png",
+      "release_evidence\\screenshots\\12_compare_light_1366.png",
+      "release_evidence\\screenshots\\13_samples_light_1366.png",
+      "release_evidence\\screenshots\\14_history_light_1366.png",
+      "release_evidence\\screenshots\\15_docs_light_1366.png",
+      "release_evidence\\screenshots\\16_compare_dark_1366.png"
+    ],
+    "console_errors": [],
+    "overflow_checks": [
+      {
+        "shot": "01_login_light_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "02_login_dark_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "03_login_light_390",
+        "width": 390,
+        "overflow_px": 0
+      },
+      {
+        "shot": "04_analyze_empty_light_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "05_analyze_demo02_light_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "06_analyze_demo02_dark_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "07_analyze_demo02_dark_1920",
+        "width": 1920,
+        "overflow_px": 0
+      },
+      {
+        "shot": "08_analyze_demo02_dark_1024",
+        "width": 1024,
+        "overflow_px": 0
+      },
+      {
+        "shot": "09_analyze_demo02_light_768",
+        "width": 768,
+        "overflow_px": 0
+      },
+      {
+        "shot": "10_analyze_demo02_light_390",
+        "width": 390,
+        "overflow_px": 0
+      },
+      {
+        "shot": "11_analyze_demo02_light_360",
+        "width": 360,
+        "overflow_px": 0
+      },
+      {
+        "shot": "12_compare_light_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "13_samples_light_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "14_history_light_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "15_docs_light_1366",
+        "width": 1366,
+        "overflow_px": 0
+      },
+      {
+        "shot": "16_compare_dark_1366",
+        "width": 1366,
+        "overflow_px": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asli-rate"
+version = "2.9.1"
+description = "Deterministic Indian loan APR estimate and KFS term analysis engine"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic==2.14.4",
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+    "python-dotenv==1.2.4",
+    "pdfplumber==0.11.11",
+    "streamlit==1.69.0",
+    "plotly==7.3.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["asli_rate*", "api*", "ui*"]

@@ -1,0 +1,22 @@
+{
+  "offer_id": "10_moratorium_capitalized",
+  "facility_type": "term_loan",
+  "disbursement_mode": "single",
+  "repayment_frequency": "monthly",
+  "renewal_status": "not_renewed",
+  "lender_name": "Demo Bank Personal Loan",
+  "lender_category": "commercial_bank",
+  "product_type": "personal_loan",
+  "borrower_type": "individual",
+  "loan_purpose": "non_business",
+  "principal_rs": "800000.00",
+  "tenure_months": 60,
+  "sanction_date": "2026-01-10",
+  "first_emi_date": "2026-02-10",
+  "rate": {"headline_pct": "12.00", "basis": "reducing", "rate_type": "fixed"},
+  "charges": [
+    {"kind": "processing_fee", "timing": "upfront_deducted", "amount_pct": "1.50",
+     "tax": {"status": "rate_stated", "rate_pct": "18.00"}}
+  ],
+  "moratorium": {"months": 3, "treatment": "capitalize"}
+}

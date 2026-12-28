@@ -1,0 +1,23 @@
+{
+  "offer_id": "02_nbfc_flat_insured",
+  "facility_type": "term_loan",
+  "disbursement_mode": "single",
+  "repayment_frequency": "monthly",
+  "renewal_status": "not_renewed",
+  "lender_name": "Demo NBFC Flat Plus",
+  "lender_category": "nbfc_base",
+  "product_type": "nbfc_personal",
+  "borrower_type": "individual",
+  "loan_purpose": "non_business",
+  "principal_rs": "500000.00",
+  "tenure_months": 24,
+  "sanction_date": "2026-01-10",
+  "first_emi_date": "2026-02-10",
+  "rate": {"headline_pct": "12.00", "basis": "flat", "rate_type": "fixed"},
+  "charges": [
+    {"kind": "processing_fee", "timing": "upfront_deducted", "amount_pct": "2.00",
+     "tax": {"status": "rate_stated", "rate_pct": "18.00"}},
+    {"kind": "insurance", "timing": "financed", "amount_rs": "12000.00",
+     "tax": {"status": "not_applicable"}, "optional": null, "label_text": "Insurance premium"}
+  ]
+}
