@@ -43,7 +43,9 @@ CREATE TABLE IF NOT EXISTS audit_log (
   all_in_cost_rs     TEXT,
   changed_paths_json TEXT,
   input_json         TEXT    NOT NULL,
-  result_json        TEXT    NOT NULL
+  result_json        TEXT    NOT NULL,
+  session_id         TEXT,
+  display_name       TEXT
 );
 CREATE INDEX IF NOT EXISTS ix_audit_sha ON audit_log (text_sha256);
 CREATE INDEX IF NOT EXISTS ix_audit_retain ON audit_log (retain_until);
@@ -102,6 +104,13 @@ def _connect(path: str | None = None) -> sqlite3.Connection:
 def init_db(path: str | None = None) -> None:
     with _connect(path) as conn:
         conn.executescript(_CREATE_SQL)
+        # Additive safe migration for existing local databases (F02 session isolation & display name)
+        cols = {row["name"] for row in conn.execute("PRAGMA table_info(audit_log)").fetchall()}
+        if "session_id" not in cols:
+            conn.execute("ALTER TABLE audit_log ADD COLUMN session_id TEXT")
+        if "display_name" not in cols:
+            conn.execute("ALTER TABLE audit_log ADD COLUMN display_name TEXT")
+        conn.execute("CREATE INDEX IF NOT EXISTS ix_audit_session ON audit_log (session_id, id)")
         conn.commit()
 
 
@@ -208,6 +217,8 @@ def log_analysis(
     r6_emi_precision_d: int | None,
     input_obj: dict[str, Any],
     result_obj: dict[str, Any],
+    session_id: str | None = None,
+    display_name: str | None = None,
     now: datetime | None = None,
     path: str | None = None,
 ) -> int:
@@ -244,8 +255,8 @@ def log_analysis(
               created_at, retain_until, request_id, offer_id, is_synthetic,
               text_sha256, source_kind, extraction_mode, engine_version, apr_convention,
               status, reason_code, verdict, asli_rate_apr_estimate_pct, all_in_cost_rs,
-              changed_paths_json, input_json, result_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              changed_paths_json, input_json, result_json, session_id, display_name
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 created_at,
@@ -266,6 +277,8 @@ def log_analysis(
                 changed_json,
                 input_json,
                 result_json,
+                session_id,
+                display_name,
             ),
         )
         conn.commit()
@@ -317,38 +330,139 @@ def recent(
     limit: int = 20,
     now: datetime | None = None,
     path: str | None = None,
+    session_id: str | None = None,
 ) -> list[dict[str, Any]]:
-    """Return recent unexpired audit rows (filtering retain_until > now_utc directly in SQL)."""
+    """Return recent unexpired audit rows (filtering retain_until > now_utc and optional session_id in SQL)."""
     init_db(path)
     cutoff = _now_iso(now)
     with _connect(path) as conn:
-        rows = conn.execute(
-            """
-            SELECT id, created_at, retain_until, request_id, offer_id, is_synthetic,
-                   text_sha256, source_kind, extraction_mode, engine_version, apr_convention,
-                   status, reason_code, verdict, asli_rate_apr_estimate_pct, all_in_cost_rs,
-                   changed_paths_json
-            FROM audit_log
-            WHERE retain_until > ?
-            ORDER BY id DESC
-            LIMIT ?
-            """,
-            (cutoff, limit),
-        ).fetchall()
+        if session_id is not None:
+            rows = conn.execute(
+                """
+                SELECT id, created_at, retain_until, request_id, offer_id, is_synthetic,
+                       text_sha256, source_kind, extraction_mode, engine_version, apr_convention,
+                       status, reason_code, verdict, asli_rate_apr_estimate_pct, all_in_cost_rs,
+                       changed_paths_json, session_id, display_name
+                FROM audit_log
+                WHERE retain_until > ?
+                  AND session_id = ?
+                ORDER BY id DESC
+                LIMIT ?
+                """,
+                (cutoff, session_id, limit),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                """
+                SELECT id, created_at, retain_until, request_id, offer_id, is_synthetic,
+                       text_sha256, source_kind, extraction_mode, engine_version, apr_convention,
+                       status, reason_code, verdict, asli_rate_apr_estimate_pct, all_in_cost_rs,
+                       changed_paths_json, session_id, display_name
+                FROM audit_log
+                WHERE retain_until > ?
+                ORDER BY id DESC
+                LIMIT ?
+                """,
+                (cutoff, limit),
+            ).fetchall()
     return [dict(r) for r in rows]
 
 
-def delete_row(row_id: int, path: str | None = None) -> bool:
+def get_unexpired_row(
+    row_id: int,
+    now: datetime | None = None,
+    path: str | None = None,
+    session_id: str | None = None,
+) -> dict[str, Any] | None:
+    """Return one unexpired sanitized audit row (including result_json/input_json) enforcing optional session isolation."""
+    init_db(path)
+    cutoff = _now_iso(now)
+    with _connect(path) as conn:
+        if session_id is not None:
+            row = conn.execute(
+                """
+                SELECT id, created_at, retain_until, request_id, offer_id, is_synthetic,
+                       text_sha256, source_kind, extraction_mode, engine_version, apr_convention,
+                       status, reason_code, verdict, asli_rate_apr_estimate_pct, all_in_cost_rs,
+                       changed_paths_json, input_json, result_json, session_id, display_name
+                FROM audit_log
+                WHERE id = ?
+                  AND retain_until > ?
+                  AND session_id = ?
+                LIMIT 1
+                """,
+                (row_id, cutoff, session_id),
+            ).fetchone()
+        else:
+            row = conn.execute(
+                """
+                SELECT id, created_at, retain_until, request_id, offer_id, is_synthetic,
+                       text_sha256, source_kind, extraction_mode, engine_version, apr_convention,
+                       status, reason_code, verdict, asli_rate_apr_estimate_pct, all_in_cost_rs,
+                       changed_paths_json, input_json, result_json, session_id, display_name
+                FROM audit_log
+                WHERE id = ?
+                  AND retain_until > ?
+                LIMIT 1
+                """,
+                (row_id, cutoff),
+            ).fetchone()
+    return dict(row) if row is not None else None
+
+
+def rename_row(
+    row_id: int,
+    display_name: str,
+    *,
+    session_id: str | None = None,
+    path: str | None = None,
+) -> bool:
+    """Rename a saved analysis without altering any calculated results or financial inputs."""
+    cleaned = display_name.strip()[:120]
+    if not cleaned:
+        raise ValueError("Display name cannot be empty.")
     init_db(path)
     with _connect(path) as conn:
-        cur = conn.execute("DELETE FROM audit_log WHERE id = ?", (row_id,))
+        if session_id is not None:
+            cur = conn.execute(
+                "UPDATE audit_log SET display_name = ? WHERE id = ? AND session_id = ?",
+                (cleaned, row_id, session_id),
+            )
+        else:
+            cur = conn.execute(
+                "UPDATE audit_log SET display_name = ? WHERE id = ?",
+                (cleaned, row_id),
+            )
         conn.commit()
         return cur.rowcount > 0
 
 
-def delete_all(path: str | None = None) -> int:
+def delete_row(
+    row_id: int,
+    path: str | None = None,
+    session_id: str | None = None,
+) -> bool:
     init_db(path)
     with _connect(path) as conn:
+        if session_id is not None:
+            cur = conn.execute(
+                "DELETE FROM audit_log WHERE id = ? AND session_id = ?",
+                (row_id, session_id),
+            )
+        else:
+            cur = conn.execute("DELETE FROM audit_log WHERE id = ?", (row_id,))
+        conn.commit()
+        return cur.rowcount > 0
+
+
+def delete_all(path: str | None = None, session_id: str | None = None) -> int:
+    init_db(path)
+    with _connect(path) as conn:
+        if session_id is not None:
+            cur = conn.execute("DELETE FROM audit_log WHERE session_id = ?", (session_id,))
+            count = cur.rowcount
+            conn.commit()
+            return count
         cur = conn.execute("DELETE FROM audit_log")
         count = cur.rowcount
         conn.commit()
