@@ -1,0 +1,64 @@
+{
+  "source": "Official RBI KFS HTML illustration (R-KFS / R-RBC-CB Annex XIII); numerical regression benchmark only",
+  "caveat": "Standalone CIRCULARKFS1504242_B.pdf was not inspected; reproducing one example does not prove full Annex B procedural equivalence.",
+  "published": {
+    "sanctioned_rs": "20000.00",
+    "rate_pct": "15.00",
+    "basis": "reducing",
+    "tenure_months": 24,
+    "emi_rs": "970",
+    "total_interest_rs": "3274",
+    "re_processing_fee_rs": "240.00",
+    "third_party_fee_rs": "160.00",
+    "total_upfront_fees_rs": "400.00",
+    "net_disbursed_rs": "19600.00",
+    "apr_pct": "17.07",
+    "annex_c_rounded_schedule_sum_rs": "23280.00",
+    "kfs_total_rs": "23274.00"
+  },
+  "derived_assertions": {
+    "variant_a_interest_rs": "3273.58",
+    "variant_a_all_in_cost_rs": "3673.58",
+    "variant_a_apr_nominal_pct": "17.0705",
+    "variant_a_effective_annual_pct": "18.4715",
+    "variant_d_nominal_pct": "17.0989",
+    "re_processing_fee_share_pct": "1.20",
+    "re_processing_fee_removal_apr_delta_pp": "1.2495"
+  },
+  "offer": {
+    "offer_id": "rbi_kfs_illustration",
+    "lender_name": "RBI illustration (benchmark only)",
+    "lender_category": "commercial_bank",
+    "product_type": "personal_loan",
+    "borrower_type": "individual",
+    "loan_purpose": "non_business",
+    "facility_type": "term_loan",
+    "principal_rs": "20000.00",
+    "tenure_months": 24,
+    "sanction_date": "2026-01-01",
+    "first_emi_date": "2026-02-01",
+    "renewal_status": "not_renewed",
+    "disbursement_mode": "single",
+    "repayment_frequency": "monthly",
+    "rate": {"headline_pct": "15.00", "basis": "reducing", "rate_type": "fixed"},
+    "charges": [
+      {
+        "kind": "processing_fee",
+        "timing": "upfront_deducted",
+        "amount_rs": "240.00",
+        "is_third_party": false,
+        "optional": null,
+        "tax": {"status": "not_stated", "rate_pct": null}
+      },
+      {
+        "kind": "other_charge",
+        "timing": "upfront_deducted",
+        "amount_rs": "160.00",
+        "is_third_party": true,
+        "optional": null,
+        "label_text": "Third-party charges recovered through RE",
+        "tax": {"status": "not_stated", "rate_pct": null}
+      }
+    ]
+  }
+}

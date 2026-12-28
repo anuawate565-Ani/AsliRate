@@ -1,0 +1,21 @@
+Synthetic sample — Demonstration document only. Not a real lender offer.
+Lender: Demo Lender B
+Lender category: NBFC Base Layer.
+Product type: personal loan.
+This facility is a term loan.
+The borrower is an individual.
+The loan purpose is non-business (personal).
+The amount is disbursed in one disbursement.
+Repayments are monthly instalments.
+The facility is not renewed after sanction.
+Sanctioned loan principal: Rs 500000.00
+Loan tenure: 36 months.
+Sanction date: 2026-01-10
+First EMI due date: 2026-02-10
+Advertised interest rate: 10.50% p.a.
+Interest is calculated on a flat rate.
+The interest rate is fixed.
+Printed net disbursal: Rs 500000.00
+Printed EMI: Rs 18263.89
+Total Amount to be Paid: Rs 657499.99
+Total interest printed: Rs 157499.99
